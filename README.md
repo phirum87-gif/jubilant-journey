@@ -15,6 +15,7 @@ Kho tài liệu chung của shop: trang web giới thiệu, kịch bản video, 
 | `noi-dung/lich-dang-bai.md` | Lịch đăng bài mẫu 2 tuần |
 | `van-hanh/` | Checklist hằng ngày/tuần cho Shopee, TikTok Shop, Facebook + cách tính lãi |
 | `tang-truong/` | Kế hoạch tăng trưởng tự nhiên, chỉ số cần theo dõi |
+| `cong-cu/` | Công cụ dùng trên trình duyệt: `gan-logo-ban-quyen.html` gắn logo + ghi bản quyền cho cả lô ảnh |
 
 ## Chỗ cần điền
 
