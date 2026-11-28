@@ -15,6 +15,11 @@ Kho tài liệu chung của shop: trang web giới thiệu, kịch bản video, 
 | `noi-dung/lich-dang-bai.md` | Lịch đăng bài mẫu 2 tuần |
 | `van-hanh/` | Checklist hằng ngày/tuần cho Shopee, TikTok Shop, Facebook + cách tính lãi |
 | `tang-truong/` | Kế hoạch tăng trưởng tự nhiên, chỉ số cần theo dõi |
+| `noi-dung/quy-trinh-video-ai.md` | Quy trình làm video AI từ ảnh/video thô, cách gắn giỏ hàng từng kênh |
+| `van-hanh/tin-nhan-tu-dong.md` | Tin nhắn chào + mẫu trả lời nhanh cho Shopee, TikTok, Facebook |
+| `van-hanh/cong-cu-va-gioi-han.md` | Công cụ Claude đang kết nối, việc nào làm được, việc nào phải làm tay |
+
+> Repo này **công khai**: không lưu giá vốn, doanh thu, phí sàn ở đây. Số liệu kinh doanh để trong doc riêng tư "Khám sức khỏe TikTok Shop & Shopee" trên Claude.
 
 ## Chỗ cần điền
 
