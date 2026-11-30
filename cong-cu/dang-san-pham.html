@@ -1,0 +1,1074 @@
+<title>Đăng Sản Phẩm Bích Lâm</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": []}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: thanh tab trên cùng, mỗi tab là một bước; nội dung 2 cột trên máy tính, 1 cột trên điện thoại */
+:root {
+  --bg: #f3f5f8; --panel: #ffffff; --fg: #16202e; --muted: #5b6676; --line: #dde2ea;
+  --accent: #0f4c9c; --accent-fg: #ffffff; --hi: #f5b700; --hi-fg: #1b1400;
+  --ok: #157a3c; --ok-bg: #e3f4ea; --bad: #b42318; --bad-bg: #fdecea; --warn-bg: #fff6d6; --warn-fg: #6b4e00;
+  --checker: #e6e9ef; --font: "Be Vietnam Pro", "Segoe UI", Roboto, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141b; --panel: #171e28; --fg: #e8edf4; --muted: #9aa6b6; --line: #2a3443;
+    --accent: #5b9bf0; --accent-fg: #07121f; --ok: #4cc27a; --ok-bg: #13301f; --bad: #ff8a80; --bad-bg: #3a1714;
+    --warn-bg: #2e2810; --warn-fg: #f3d77a; --checker: #222b37; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141b; --panel: #171e28; --fg: #e8edf4; --muted: #9aa6b6; --line: #2a3443;
+  --accent: #5b9bf0; --accent-fg: #07121f; --ok: #4cc27a; --ok-bg: #13301f; --bad: #ff8a80; --bad-bg: #3a1714;
+  --warn-bg: #2e2810; --warn-fg: #f3d77a; --checker: #222b37; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 16px 48px; }
+.wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 16px; }
+header { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+h1 { margin: 0; font-size: 1.45rem; font-weight: 800; text-wrap: balance; }
+h1 .stripe { background: var(--hi); color: var(--hi-fg); padding: 0 8px; border-radius: 4px; margin-right: 6px; }
+.sub { color: var(--muted); margin: 2px 0 0; font-size: .92rem; }
+.tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+.tabs button { flex: 0 0 auto; white-space: nowrap; }
+.tabs button .n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--line); color: var(--fg); font-size: .78rem; margin-right: 6px; }
+.tabs button[aria-selected="true"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.tabs button[aria-selected="true"] .n { background: var(--hi); color: var(--hi-fg); }
+.view { display: grid; gap: 16px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.cols.wide-left { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+@media (max-width: 900px) { .cols, .cols.wide-left { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.panel h2 { margin: 0; font-size: 1rem; font-weight: 700; }
+.panel h3 { margin: 0; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
+label { font-size: .86rem; font-weight: 600; display: grid; gap: 4px; min-width: 0; }
+label small, .hint { font-weight: 400; color: var(--muted); font-size: .8rem; }
+input[type=text], input[type=number], select, textarea { font: inherit; font-size: .92rem; padding: 8px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); color: var(--fg); width: 100%; min-width: 0; }
+textarea { resize: vertical; min-height: 70px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 520px) { .grid2, .grid3 { grid-template-columns: minmax(0, 1fr); } }
+button { font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; border-radius: 7px; padding: 8px 12px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); }
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+button.big { padding: 11px 16px; font-size: 1rem; }
+button.danger { color: var(--bad); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible { outline: 2px solid var(--hi); outline-offset: 2px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.check { display: flex; gap: 8px; align-items: flex-start; font-weight: 500; }
+.check input { margin-top: 4px; accent-color: var(--accent); }
+.drop { border: 2px dashed var(--line); border-radius: 10px; padding: 16px; text-align: center; cursor: pointer; color: var(--muted); display: grid; gap: 4px; }
+.drop.over { border-color: var(--accent); color: var(--fg); }
+.drop strong { color: var(--fg); }
+.photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+.photo { position: relative; aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: var(--checker); max-width: 100%; }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo .idx { position: absolute; left: 4px; top: 4px; background: var(--hi); color: var(--hi-fg); font-size: .72rem; font-weight: 700; border-radius: 4px; padding: 0 6px; }
+.photo .tools { position: absolute; right: 3px; top: 3px; display: flex; gap: 3px; }
+.photo .tools button { width: 24px; height: 24px; padding: 0; border-radius: 50%; background: rgba(0,0,0,.62); color: #fff; border: 0; font-size: 12px; }
+.note { background: var(--warn-bg); color: var(--warn-fg); border-radius: 8px; padding: 10px 12px; font-size: .86rem; }
+.status { font-size: .88rem; color: var(--muted); min-height: 1.3em; margin: 0; }
+.status.ok { color: var(--ok); font-weight: 600; }
+.status.bad { color: var(--bad); font-weight: 600; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+thead th { font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
+td.price { font-weight: 800; font-size: 1.05rem; color: var(--accent); }
+.pill { display: inline-block; font-size: .74rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.pill.ok { background: var(--ok-bg); color: var(--ok); }
+.pill.bad { background: var(--bad-bg); color: var(--bad); }
+.pill.mid { background: var(--warn-bg); color: var(--warn-fg); }
+.channels { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.ch { border: 1px solid var(--line); border-radius: 9px; padding: 12px; display: grid; gap: 8px; min-width: 0; }
+.ch-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ch-head b { font-size: .98rem; }
+.links { display: flex; flex-wrap: wrap; gap: 6px; font-size: .82rem; }
+.links a { color: var(--accent); font-weight: 600; }
+.stats { font-size: .82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.reason { font-size: .84rem; color: var(--muted); }
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 520px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.gallery figure { margin: 0; display: grid; gap: 4px; }
+.gallery canvas { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); max-width: 100%; }
+.gallery figcaption { font-size: .78rem; color: var(--muted); display: flex; justify-content: space-between; gap: 6px; align-items: center; }
+.gallery figcaption button { padding: 2px 8px; font-size: .76rem; }
+.out { display: grid; gap: 6px; }
+.out-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.out textarea { min-height: 110px; font-size: .86rem; }
+.count { font-size: .78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.count.over { color: var(--bad); font-weight: 700; }
+.video-box { display: grid; place-items: center; background: var(--checker); border-radius: 10px; padding: 10px; }
+#videoCanvas { width: min(100%, 300px); height: auto; border-radius: 8px; max-width: 100%; }
+.saved { display: grid; gap: 8px; }
+.saved-item { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.saved-item .meta { min-width: 0; flex: 1 1 200px; }
+.saved-item .meta b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.saved-item .meta span { font-size: .8rem; color: var(--muted); }
+.empty { color: var(--muted); font-size: .9rem; padding: 8px 0; }
+.foot { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1><span class="stripe">Bích Lâm</span>Đăng sản phẩm</h1>
+      <p class="sub">Từ 5–6 ảnh chụp thật: tính giá bán, làm bộ 9 ảnh, viết tiêu đề và mô tả cho Shopee, TikTok Shop, Facebook, web, làm video 30 giây.</p>
+    </div>
+    <div class="row">
+      <button type="button" id="installBtn" hidden>Cài thành ứng dụng</button>
+      <button type="button" id="newBtn">Sản phẩm mới</button>
+      <button type="button" class="primary" id="saveBtn">Lưu sản phẩm</button>
+    </div>
+  </header>
+  <p class="status" id="topStatus"></p>
+
+  <nav class="tabs" role="tablist" aria-label="Các bước">
+    <button type="button" role="tab" data-tab="sp" aria-selected="true"><span class="n">1</span>Sản phẩm</button>
+    <button type="button" role="tab" data-tab="gia" aria-selected="false"><span class="n">2</span>Giá bán</button>
+    <button type="button" role="tab" data-tab="anh" aria-selected="false"><span class="n">3</span>Bộ 9 ảnh</button>
+    <button type="button" role="tab" data-tab="nd" aria-selected="false"><span class="n">4</span>Nội dung đăng</button>
+    <button type="button" role="tab" data-tab="vd" aria-selected="false"><span class="n">5</span>Video 30s</button>
+    <button type="button" role="tab" data-tab="kho" aria-selected="false"><span class="n">6</span>Kho đã lưu</button>
+  </nav>
+
+  <!-- 1. SẢN PHẨM -->
+  <section class="view" data-view="sp">
+    <div class="cols">
+      <div class="panel">
+        <h2>Ảnh chụp thật</h2>
+        <div class="drop" id="drop" tabindex="0" role="button" aria-label="Chọn ảnh sản phẩm">
+          <strong>Bấm chọn hoặc kéo thả 5–6 ảnh</strong>
+          <span>Ảnh 1 làm ảnh bìa. Bấm ◀ ▶ để đổi thứ tự.</span>
+        </div>
+        <input type="file" id="fileInput" accept="image/*" multiple hidden>
+        <div class="photos" id="photos"></div>
+        <p class="hint">Nên chụp: mặt trước, nghiêng, sau, bên trong (lót, tem), quai cài, các màu. Ảnh thật giúp khách tin hơn ảnh làm quá đẹp.</p>
+      </div>
+      <div class="panel">
+        <h2>Thông tin nón</h2>
+        <label for="f_name">Tên sản phẩm
+          <input type="text" id="f_name" placeholder="VD: Nón bảo hiểm trẻ em 3/4 họa tiết khủng long"></label>
+        <div class="grid3">
+          <label for="f_kind">Dành cho
+            <select id="f_kind"><option>Trẻ em</option><option>Người lớn</option><option>Nữ</option><option>Nam</option></select></label>
+          <label for="f_style">Kiểu nón
+            <select id="f_style"><option>3/4 đầu</option><option>Nửa đầu</option><option>Fullface</option><option>Lật hàm</option></select></label>
+          <label for="f_sku">Mã SP <small>(tuỳ chọn)</small>
+            <input type="text" id="f_sku" placeholder="BL-TE-01"></label>
+        </div>
+        <label for="f_colors">Màu / mẫu <small>(cách nhau dấu phẩy, theo thứ tự ảnh)</small>
+          <input type="text" id="f_colors" placeholder="Xanh dương, Hồng, Vàng"></label>
+        <label for="f_sizes">Size <small>(mỗi dòng 1 size)</small>
+          <textarea id="f_sizes" placeholder="S: vòng đầu 50–52 cm (khoảng 3–6 tuổi)&#10;M: vòng đầu 52–54 cm"></textarea></label>
+        <div class="grid2">
+          <label for="f_weight">Cân nặng <small>(gram)</small>
+            <input type="text" id="f_weight" placeholder="VD: 380"></label>
+          <label for="f_shell">Vỏ nón
+            <input type="text" id="f_shell" placeholder="VD: nhựa ABS"></label>
+          <label for="f_lining">Lót / mút
+            <input type="text" id="f_lining" placeholder="VD: mút EPS, lót vải tháo được"></label>
+          <label for="f_visor">Kính
+            <input type="text" id="f_visor" placeholder="VD: kính trong chống tia UV / không kính"></label>
+        </div>
+        <label for="f_cert">Tem hợp quy / chứng nhận <small>(chỉ ghi khi nón có tem thật)</small>
+          <input type="text" id="f_cert" placeholder="VD: Có tem hợp quy CR theo QCVN 2:2021/BKHCN"></label>
+        <label for="f_features">Điểm nổi bật <small>(mỗi dòng 1 ý, nói đúng sự thật)</small>
+          <textarea id="f_features" placeholder="Quai cài khoá nhanh, bé tự mở được&#10;Lót vải tháo ra giặt được&#10;Có lỗ thông gió phía trước"></textarea></label>
+        <label for="f_details">Chú thích ảnh cận cảnh <small>(2 dòng, cho ảnh 2 và 3)</small>
+          <textarea id="f_details" placeholder="Lót bên trong êm, tháo giặt được&#10;Khoá quai bấm 1 chạm"></textarea></label>
+        <label for="f_policy">Cam kết của shop <small>(chỉ ghi điều shop làm thật)</small>
+          <textarea id="f_policy" placeholder="Được kiểm hàng trước khi nhận&#10;Hỗ trợ đổi size trong 7 ngày"></textarea></label>
+        <div class="grid2">
+          <label for="f_shop">Tên shop
+            <input type="text" id="f_shop" value="Siêu thị nón bảo hiểm Bích Lâm"></label>
+          <label for="f_phone">Hotline / Zalo
+            <input type="text" id="f_phone" placeholder="09xx xxx xxx"></label>
+        </div>
+        <label for="f_web">Website / link shop <small>(tuỳ chọn)</small>
+          <input type="text" id="f_web" placeholder="https://..."></label>
+      </div>
+    </div>
+    <div class="foot"><span></span><button type="button" class="primary big" data-go="gia">Tiếp: tính giá bán →</button></div>
+  </section>
+
+  <!-- 2. GIÁ BÁN -->
+  <section class="view" data-view="gia" hidden>
+    <div class="cols wide-left">
+      <div class="panel">
+        <h2>Giá vốn &amp; mục tiêu lãi</h2>
+        <div class="grid2">
+          <label for="p_cost">Giá vốn / cái (đ) <small>giá nhập, giá COD từ xưởng</small>
+            <input type="number" id="p_cost" min="0" step="1000" placeholder="VD: 95000"></label>
+          <label for="p_extra">Chi phí khác / đơn (đ) <small>hộp, túi, băng keo, quà tặng</small>
+            <input type="number" id="p_extra" min="0" step="500" value="5000"></label>
+          <label for="p_ads">Quảng cáo / khuyến mãi <small>% trên giá bán</small>
+            <input type="number" id="p_ads" min="0" max="60" step="0.5" value="0"></label>
+          <label for="p_margin">Lãi mong muốn <small>% trên giá bán</small>
+            <input type="number" id="p_margin" min="0" max="70" step="1" value="20"></label>
+        </div>
+        <h3>Từng kênh bán</h3>
+        <div class="channels" id="channels"></div>
+        <p class="note">Phí sàn mặc định là số ước tính theo tin cập nhật năm 2026 (Shopee và TikTok Shop đều thu 6% phí giao dịch, cộng phí cố định/hoa hồng tuỳ ngành hàng). Phí thay đổi theo ngành, gói Freeship/Voucher Xtra và thời điểm, nên anh/chị mở Kênh Người Bán / Seller Center xem phí thật rồi sửa lại số % cho đúng.</p>
+      </div>
+      <div class="panel">
+        <h2>Giá đề xuất</h2>
+        <div class="table-wrap"><table id="priceTable"></table></div>
+        <div id="priceReasons" class="reason"></div>
+        <div class="note" style="background:var(--bg);color:var(--fg)">
+          <b>Cách tính:</b> Giá hoà vốn = (giá vốn + chi phí khác + phí cố định) ÷ (1 − phí % − quảng cáo %). Giá có lãi = như trên nhưng trừ thêm % lãi mong muốn. Nếu có giá tham khảo, tool lấy giá giữa (trung vị) của các shop khác, đề xuất rẻ hơn khoảng 2% để cạnh tranh, nhưng không bao giờ thấp hơn giá có lãi. Giá làm tròn đuôi 9.000.
+        </div>
+      </div>
+    </div>
+    <div class="foot"><button type="button" data-go="sp">← Sản phẩm</button><button type="button" class="primary big" data-go="anh">Tiếp: làm bộ 9 ảnh →</button></div>
+  </section>
+
+  <!-- 3. BỘ 9 ẢNH -->
+  <section class="view" data-view="anh" hidden>
+    <div class="panel">
+      <div class="row" style="justify-content:space-between">
+        <h2>Bộ 9 ảnh vuông 1080×1080</h2>
+        <div class="row">
+          <label class="check" for="g_price"><input type="checkbox" id="g_price"> <span>Hiện giá trên ảnh bìa</span></label>
+          <select id="g_priceCh" aria-label="Giá của kênh"></select>
+          <button type="button" id="genBtn">Làm lại bộ ảnh</button>
+          <button type="button" class="primary" id="zipBtn">Tải cả bộ (.zip)</button>
+        </div>
+      </div>
+      <p class="status" id="genStatus"></p>
+      <div class="gallery" id="gallery"></div>
+      <p class="hint">Ảnh nào chưa ưng thì bấm "Đổi ảnh" để lấy ảnh chụp khác làm nền. Ô nào chưa điền (VD: cam kết shop) thì tấm đó tự chuyển thành ảnh ghép thật.</p>
+    </div>
+    <div class="foot"><button type="button" data-go="gia">← Giá bán</button><button type="button" class="primary big" data-go="nd">Tiếp: nội dung đăng →</button></div>
+  </section>
+
+  <!-- 4. NỘI DUNG -->
+  <section class="view" data-view="nd" hidden>
+    <div class="panel">
+      <div class="row" style="justify-content:space-between">
+        <h2>Tiêu đề &amp; mô tả cho từng kênh</h2>
+        <div class="row">
+          <button type="button" id="regenText">Tạo lại từ thông tin</button>
+          <button type="button" id="aiText" hidden>Nhờ Claude viết lại cho mượt</button>
+        </div>
+      </div>
+      <p class="status" id="textStatus"></p>
+      <div class="cols" id="outputs"></div>
+      <p class="note">Đọc lại trước khi đăng: nội dung chỉ dùng thông tin anh/chị nhập, không tự thêm công dụng. Hashtag và giới hạn ký tự các sàn có thể thay đổi.</p>
+    </div>
+    <div class="foot"><button type="button" data-go="anh">← Bộ ảnh</button><button type="button" class="primary big" data-go="vd">Tiếp: video 30s →</button></div>
+  </section>
+
+  <!-- 5. VIDEO -->
+  <section class="view" data-view="vd" hidden>
+    <div class="cols">
+      <div class="panel">
+        <h2>Video giới thiệu dọc 9:16, khoảng 30 giây</h2>
+        <p class="hint">Ghép từ bộ 9 ảnh vừa làm, có chữ tên sản phẩm và tên shop. Không có nhạc: khi đăng TikTok/Reels anh/chị chọn nhạc trong thư viện của app cho khỏi lỗi bản quyền.</p>
+        <label for="v_hook">Câu mở đầu (hiện 3 giây đầu)
+          <input type="text" id="v_hook" placeholder="VD: Nón cho bé đi học, ảnh thật tại shop"></label>
+        <label for="v_cta">Câu kết
+          <input type="text" id="v_cta" value="Bấm giỏ hàng hoặc nhắn shop để chọn size"></label>
+        <div class="row">
+          <button type="button" id="previewVideo">Xem thử</button>
+          <button type="button" class="primary" id="recordVideo">Xuất video</button>
+        </div>
+        <p class="status" id="videoStatus"></p>
+      </div>
+      <div class="panel video-box"><canvas id="videoCanvas" width="1080" height="1920" aria-label="Khung video"></canvas></div>
+    </div>
+    <div class="foot"><button type="button" data-go="nd">← Nội dung</button><button type="button" class="primary big" id="saveBtn2">Lưu sản phẩm vào kho</button></div>
+  </section>
+
+  <!-- 6. KHO -->
+  <section class="view" data-view="kho" hidden>
+    <div class="panel">
+      <div class="row" style="justify-content:space-between">
+        <h2>Sản phẩm đã lưu trên máy này</h2>
+        <div class="row">
+          <button type="button" id="exportBtn">Sao lưu (.json)</button>
+          <button type="button" id="importBtn">Nhập bản sao lưu</button>
+          <input type="file" id="importInput" accept="application/json,.json" hidden>
+        </div>
+      </div>
+      <div class="saved" id="savedList"></div>
+      <p class="hint">Dữ liệu lưu trong trình duyệt của máy này. Đổi máy hoặc xoá dữ liệu trình duyệt sẽ mất, nên thỉnh thoảng bấm "Sao lưu".</p>
+    </div>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n) => (Math.round(n) || 0).toLocaleString("vi-VN") + "đ";
+  const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const lines = (s) => String(s || "").split(/\n+/).map(x => x.trim()).filter(Boolean);
+  const FONT = '"Be Vietnam Pro", "Segoe UI", Arial, sans-serif';
+  const BRAND = { blue: "#0f4c9c", blueDark: "#0a3570", yellow: "#f5b700", ink: "#16202e", paper: "#ffffff", soft: "#eef3fa" };
+
+  // ---------------- state ----------------
+  const CHANNEL_DEFAULTS = [
+    { id: "shopee", name: "Shopee", fee: 16, fixed: 0, ship: 0, disc: 0, note: "~10% phí cố định ngành + 6% phí xử lý giao dịch (ước tính)", search: "https://shopee.vn/search?keyword=" },
+    { id: "tiktok", name: "TikTok Shop", fee: 16, fixed: 0, ship: 0, disc: 0, note: "phí hoa hồng theo ngành + 6% phí giao dịch (ước tính)", search: "https://www.tiktok.com/search?q=" },
+    { id: "facebook", name: "Facebook / Zalo", fee: 1, fixed: 0, ship: 0, disc: 0, note: "phí thu hộ COD của bên vận chuyển, nếu có", search: "https://www.facebook.com/marketplace/search?query=" },
+    { id: "web", name: "Website", fee: 1, fixed: 0, ship: 0, disc: 0, note: "phí thu hộ COD / cổng thanh toán, nếu có", search: "https://www.google.com/search?tbm=shop&q=" }
+  ];
+  const FIELD_IDS = ["f_name","f_kind","f_style","f_sku","f_colors","f_sizes","f_weight","f_shell","f_lining","f_visor","f_cert","f_features","f_details","f_policy","f_shop","f_phone","f_web","p_cost","p_extra","p_ads","p_margin","v_hook","v_cta"];
+  let product = newProduct();
+  let photos = [];            // [{id, blob, url, img}]
+  let slides = [];            // [{key, title, canvas, photoShift}]
+  let texts = {};             // {shopee_title, ...}
+  let pricing = {};           // {shopee: {...result}}
+
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function newProduct() {
+    return { id: uid(), fields: {}, channels: CHANNEL_DEFAULTS.map(c => ({ id: c.id, fee: c.fee, fixed: c.fixed, ship: c.ship, disc: c.disc, refs: "" })), texts: {}, shifts: {}, showPrice: false, priceCh: "shopee", updated: 0 };
+  }
+  function f(id) { return product.fields[id] != null ? product.fields[id] : ($(id) ? $(id).value : ""); }
+  function readFields() { FIELD_IDS.forEach(id => { if ($(id)) product.fields[id] = $(id).value; }); }
+  function writeFields() {
+    FIELD_IDS.forEach(id => { if ($(id) && product.fields[id] != null) $(id).value = product.fields[id]; });
+    $("g_price").checked = !!product.showPrice;
+  }
+  function chDef(id) { return CHANNEL_DEFAULTS.find(c => c.id === id); }
+
+  function setStatus(el, text, kind) { el.textContent = text; el.classList.toggle("ok", kind === "ok"); el.classList.toggle("bad", kind === "bad"); }
+
+  // ---------------- tabs ----------------
+  function showTab(name) {
+    document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === name));
+    document.querySelectorAll(".view").forEach(v => v.hidden = v.dataset.view !== name);
+    readFields();
+    if (name === "gia") renderPricing();
+    if (name === "anh") { renderPricing(true); if (!slides.length || slidesDirty) generateSlides(); }
+    if (name === "nd") { renderPricing(true); if (!Object.keys(texts).length || textsDirty) buildTexts(); renderOutputs(); }
+    if (name === "vd") { if (!slides.length || slidesDirty) generateSlides(); drawVideoFrame(0); }
+    if (name === "kho") renderSaved();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
+  document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => showTab(b.dataset.go)));
+  let slidesDirty = false, textsDirty = false;
+  document.querySelector('[data-view="sp"]').addEventListener("input", () => { slidesDirty = true; textsDirty = true; });
+
+  // ---------------- photos ----------------
+  function loadImg(src) { return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; }); }
+  async function shrink(file) {
+    const url = URL.createObjectURL(file);
+    try {
+      const img = await loadImg(url);
+      const max = 1600, r = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth * r); c.height = Math.round(img.naturalHeight * r);
+      const ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0, c.width, c.height);
+      return await new Promise(r2 => c.toBlob(r2, "image/jpeg", 0.88));
+    } finally { URL.revokeObjectURL(url); }
+  }
+  async function addPhotoBlob(blob, id) {
+    const url = URL.createObjectURL(blob);
+    const img = await loadImg(url);
+    photos.push({ id: id || uid(), blob, url, img });
+  }
+  async function addFiles(list) {
+    const files = [...list].filter(x => x.type.startsWith("image/"));
+    if (!files.length) return;
+    setStatus($("topStatus"), "Đang đọc " + files.length + " ảnh…");
+    for (const file of files) { try { await addPhotoBlob(await shrink(file)); } catch (e) {} }
+    setStatus($("topStatus"), "Đã có " + photos.length + " ảnh.", "ok");
+    slidesDirty = true; renderPhotos();
+  }
+  function renderPhotos() {
+    const box = $("photos"); box.textContent = "";
+    photos.forEach((p, i) => {
+      const d = document.createElement("div"); d.className = "photo";
+      const im = document.createElement("img"); im.src = p.url; im.alt = "Ảnh " + (i + 1);
+      const n = document.createElement("span"); n.className = "idx"; n.textContent = i === 0 ? "Bìa" : String(i + 1);
+      const t = document.createElement("div"); t.className = "tools";
+      const mk = (txt, label, fn) => { const b = document.createElement("button"); b.type = "button"; b.textContent = txt; b.setAttribute("aria-label", label); b.addEventListener("click", fn); t.appendChild(b); };
+      if (i > 0) mk("◀", "Đưa lên trước", () => { [photos[i - 1], photos[i]] = [photos[i], photos[i - 1]]; slidesDirty = true; renderPhotos(); });
+      if (i < photos.length - 1) mk("▶", "Đưa ra sau", () => { [photos[i + 1], photos[i]] = [photos[i], photos[i + 1]]; slidesDirty = true; renderPhotos(); });
+      mk("×", "Bỏ ảnh", () => { URL.revokeObjectURL(p.url); photos.splice(i, 1); slidesDirty = true; renderPhotos(); });
+      d.append(im, n, t); box.appendChild(d);
+    });
+  }
+  const drop = $("drop");
+  drop.addEventListener("click", () => $("fileInput").click());
+  drop.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("fileInput").click(); } });
+  $("fileInput").addEventListener("change", e => { addFiles(e.target.files); e.target.value = ""; });
+  ["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+  ["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
+  drop.addEventListener("drop", e => { if (e.dataTransfer && e.dataTransfer.files.length) addFiles(e.dataTransfer.files); });
+  document.addEventListener("paste", e => { const fs = e.clipboardData && e.clipboardData.files; if (fs && fs.length) addFiles(fs); });
+
+  // ---------------- pricing ----------------
+  function parsePrices(s) {
+    const out = [];
+    String(s || "").toLowerCase().replace(/(\d[\d.,]*)\s*(k|nghìn|ngàn|tr|triệu)?/g, (m, num, unit) => {
+      let v;
+      if (unit === "k" || unit === "nghìn" || unit === "ngàn") v = parseFloat(num.replace(",", ".")) * 1000;
+      else if (unit === "tr" || unit === "triệu") v = parseFloat(num.replace(",", ".")) * 1e6;
+      else v = parseFloat(num.replace(/[.,]/g, ""));
+      if (v >= 1000 && v < 1e8) out.push(v);
+      return m;
+    });
+    return out.sort((a, b) => a - b);
+  }
+  function quantile(arr, q) { if (!arr.length) return 0; const pos = (arr.length - 1) * q, lo = Math.floor(pos), hi = Math.ceil(pos); return arr[lo] + (arr[hi] - arr[lo]) * (pos - lo); }
+  function niceUp(p) { if (p <= 0) return 0; if (p < 50000) return Math.ceil(p / 1000) * 1000; return Math.ceil((p + 1000) / 10000) * 10000 - 1000; }
+  function niceDown(p) { if (p <= 0) return 0; if (p < 50000) return Math.floor(p / 1000) * 1000; const k = Math.floor((p + 1000) / 10000) * 10000 - 1000; return k > 0 ? k : Math.floor(p / 1000) * 1000; }
+  function calcChannel(ch) {
+    const cost = +f("p_cost") || 0, extra = +f("p_extra") || 0, ads = (+f("p_ads") || 0) / 100, margin = (+f("p_margin") || 0) / 100;
+    const rate = (+ch.fee || 0) / 100 + ads;
+    const base = cost + extra + (+ch.fixed || 0) + (+ch.ship || 0);
+    const r = { id: ch.id, ok: cost > 0 };
+    if (!r.ok) return r;
+    r.breakEven = rate < 1 ? base / (1 - rate) : Infinity;
+    r.target = rate + margin < 1 ? base / (1 - rate - margin) : Infinity;
+    const refs = parsePrices(ch.refs);
+    r.refs = refs;
+    if (refs.length) { r.min = refs[0]; r.max = refs[refs.length - 1]; r.med = quantile(refs, 0.5); r.q1 = quantile(refs, 0.25); }
+    const targetNice = niceUp(r.target);
+    if (refs.length) {
+      const comp = niceDown(r.med * 0.98);
+      if (comp >= targetNice) { r.price = comp; r.mode = "comp"; }
+      else { r.price = targetNice; r.mode = r.target > r.med ? "above" : "tight"; }
+    } else { r.price = targetNice; r.mode = "norefs"; }
+    r.feeVnd = r.price * rate; r.profit = r.price - base - r.feeVnd; r.marginPct = r.price ? r.profit / r.price : 0;
+    r.listPrice = (+ch.disc || 0) > 0 ? niceUp(r.price / (1 - (+ch.disc) / 100)) : 0;
+    if (refs.length) r.medProfit = r.med - base - r.med * rate;
+    return r;
+  }
+  function renderChannels() {
+    const box = $("channels"); box.textContent = "";
+    const q = encodeURIComponent((f("f_name") || "nón bảo hiểm " + (f("f_kind") || "")).trim());
+    product.channels.forEach(ch => {
+      const def = chDef(ch.id);
+      const d = document.createElement("div"); d.className = "ch";
+      d.innerHTML = `<div class="ch-head"><b>${esc(def.name)}</b><span class="pill mid" data-pill></span></div>
+        <div class="grid2">
+          <label>Phí % trên giá bán<input type="number" step="0.1" min="0" max="80" data-k="fee" value="${esc(ch.fee)}"><small>${esc(def.note)}</small></label>
+          <label>Phí cố định / đơn (đ)<input type="number" step="500" min="0" data-k="fixed" value="${esc(ch.fixed)}"><small>VD: phí dịch vụ tính theo đơn</small></label>
+          <label>Shop bù ship / đơn (đ)<input type="number" step="1000" min="0" data-k="ship" value="${esc(ch.ship)}"></label>
+          <label>Giảm giá hiển thị %<input type="number" step="1" min="0" max="70" data-k="disc" value="${esc(ch.disc)}"><small>để có giá gạch</small></label>
+        </div>
+        <label>Giá các shop khác đang bán <small>(dán số, cách nhau dấu phẩy hoặc xuống dòng; ghi 159k, 175.000 đều được)</small>
+          <textarea data-k="refs" placeholder="VD: 159k, 165.000, 179k, 189k, 145k">${esc(ch.refs)}</textarea></label>
+        <div class="links">Tìm giá tham khảo: <a href="${def.search}${q}" target="_blank" rel="noopener">mở ${esc(def.name)} ↗</a></div>
+        <div class="stats" data-stats></div>`;
+      d.querySelectorAll("[data-k]").forEach(inp => inp.addEventListener("input", () => { ch[inp.dataset.k] = inp.value; renderPricing(); }));
+      box.appendChild(d);
+    });
+  }
+  function renderPricing(silent) {
+    readFields();
+    pricing = {};
+    product.channels.forEach(ch => pricing[ch.id] = calcChannel(ch));
+    if (silent) return;
+    const tbl = $("priceTable"), reasons = $("priceReasons");
+    if (!(+f("p_cost") > 0)) {
+      tbl.innerHTML = "<tbody><tr><td class='empty'>Nhập giá vốn để xem giá đề xuất.</td></tr></tbody>"; reasons.textContent = "";
+      document.querySelectorAll("#channels [data-pill]").forEach(p => { p.textContent = ""; });
+      return;
+    }
+    let html = "<thead><tr><th>Kênh</th><th>Giá đề xuất</th><th>Giá gạch</th><th>Phí</th><th>Lãi / đơn</th><th>Lãi %</th><th>Hoà vốn</th></tr></thead><tbody>";
+    const rs = [];
+    product.channels.forEach((ch, i) => {
+      const r = pricing[ch.id], def = chDef(ch.id);
+      const cls = r.marginPct >= (+f("p_margin") || 0) / 100 - 0.005 ? "ok" : (r.profit > 0 ? "mid" : "bad");
+      html += `<tr><td>${esc(def.name)}</td><td class="price">${fmt(r.price)}</td><td>${r.listPrice ? fmt(r.listPrice) : "—"}</td><td>${fmt(r.feeVnd)}</td><td><span class="pill ${cls}">${fmt(r.profit)}</span></td><td>${(r.marginPct * 100).toFixed(1)}%</td><td>${fmt(niceUp(r.breakEven))}</td></tr>`;
+      let why;
+      if (r.mode === "comp") why = `rẻ hơn giá giữa thị trường (${fmt(r.med)}) khoảng 2% mà vẫn đạt lãi ${(r.marginPct * 100).toFixed(0)}%.`;
+      else if (r.mode === "tight") why = `giá có lãi mục tiêu (${fmt(niceUp(r.target))}) đã sát giá giữa thị trường (${fmt(r.med)}), nên giữ ở mức có lãi.`;
+      else if (r.mode === "above") why = `để đạt lãi ${f("p_margin")}% phải bán ${fmt(niceUp(r.target))}, cao hơn giá giữa thị trường ${fmt(r.med)} (${Math.round((r.target / r.med - 1) * 100)}%). Nếu bán bằng giá giữa thì lãi còn ${fmt(r.medProfit)}/đơn. Cân nhắc: thương lượng giá nhập, bán combo, hoặc nhấn mạnh điểm khác biệt.`;
+      else why = "chưa có giá tham khảo, đang tính theo lãi mong muốn. Dán giá các shop khác để tool so sánh.";
+      rs.push(`<p><b>${esc(def.name)}:</b> ${why}</p>`);
+      const card = document.querySelectorAll("#channels .ch")[i];
+      if (card) {
+        const pill = card.querySelector("[data-pill]"), st = card.querySelector("[data-stats]");
+        pill.textContent = fmt(r.price); pill.className = "pill " + cls;
+        st.textContent = r.refs.length ? `${r.refs.length} giá · thấp nhất ${fmt(r.min)} · giữa ${fmt(r.med)} · cao nhất ${fmt(r.max)}` : "";
+      }
+    });
+    tbl.innerHTML = html + "</tbody>";
+    reasons.innerHTML = rs.join("");
+    textsDirty = true; slidesDirty = slidesDirty || product.showPrice;
+  }
+  ["p_cost","p_extra","p_ads","p_margin"].forEach(id => $(id).addEventListener("input", () => renderPricing()));
+
+  // ---------------- drawing helpers ----------------
+  function cover(ctx, img, x, y, w, h, zoom) {
+    zoom = zoom || 1;
+    const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+    const r = Math.max(w / iw, h / ih) * zoom, sw = w / r, sh = h / r;
+    ctx.drawImage(img, (iw - sw) / 2, (ih - sh) / 2, sw, sh, x, y, w, h);
+  }
+  function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function wrap(ctx, text, maxW) {
+    const words = String(text).split(/\s+/), out = []; let cur = "";
+    words.forEach(w => { const t = cur ? cur + " " + w : w; if (ctx.measureText(t).width > maxW && cur) { out.push(cur); cur = w; } else cur = t; });
+    if (cur) out.push(cur); return out;
+  }
+  function text(ctx, s, x, y, maxW, size, weight, color, lh, maxLines) {
+    ctx.font = `${weight} ${size}px ${FONT}`; ctx.fillStyle = color; ctx.textBaseline = "top";
+    let ls = wrap(ctx, s, maxW);
+    if (maxLines && ls.length > maxLines) { ls = ls.slice(0, maxLines); ls[maxLines - 1] = ls[maxLines - 1].replace(/\s*\S*$/, "") + "…"; }
+    ls.forEach((l, i) => ctx.fillText(l, x, y + i * size * (lh || 1.25)));
+    return y + ls.length * size * (lh || 1.25);
+  }
+  function brandBar(ctx, W, H) {
+    ctx.fillStyle = BRAND.blue; ctx.fillRect(0, H - 70, W, 70);
+    ctx.fillStyle = BRAND.yellow; ctx.fillRect(0, H - 70, 14, 70);
+    ctx.font = `700 30px ${FONT}`; ctx.fillStyle = "#fff"; ctx.textBaseline = "middle";
+    ctx.fillText(f("f_shop") || "Bích Lâm", 40, H - 35);
+    const ph = f("f_phone"); if (ph) { ctx.textAlign = "right"; ctx.fillStyle = BRAND.yellow; ctx.fillText(ph, W - 36, H - 35); ctx.textAlign = "left"; }
+  }
+  function heading(ctx, s, W) {
+    ctx.fillStyle = BRAND.blue; ctx.fillRect(0, 0, W, 130);
+    ctx.fillStyle = BRAND.yellow; ctx.fillRect(60, 104, 90, 8);
+    text(ctx, s, 60, 30, W - 120, 56, 800, "#fff", 1.1, 1);
+  }
+  function chip(ctx, s, x, y, bg, fg, size) {
+    size = size || 28; ctx.font = `700 ${size}px ${FONT}`; const w = ctx.measureText(s).width + size * 1.1;
+    ctx.fillStyle = bg; rr(ctx, x, y, w, size * 1.7, size * 0.85); ctx.fill();
+    ctx.fillStyle = fg; ctx.textBaseline = "middle"; ctx.fillText(s, x + size * 0.55, y + size * 0.86); return w;
+  }
+  function checkMark(ctx, x, y, s) {
+    ctx.fillStyle = BRAND.yellow; ctx.beginPath(); ctx.arc(x + s / 2, y + s / 2, s / 2, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = BRAND.ink; ctx.lineWidth = s * 0.13; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.beginPath(); ctx.moveTo(x + s * 0.28, y + s * 0.52); ctx.lineTo(x + s * 0.44, y + s * 0.68); ctx.lineTo(x + s * 0.74, y + s * 0.34); ctx.stroke();
+  }
+  function photoAt(i, shift) { if (!photos.length) return null; return photos[((i + (shift || 0)) % photos.length + photos.length) % photos.length].img; }
+  function placeholder(ctx, x, y, w, h) {
+    ctx.fillStyle = BRAND.soft; ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = "#94a3b8"; ctx.font = `600 30px ${FONT}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("Thêm ảnh chụp thật", x + w / 2, y + h / 2); ctx.textAlign = "left";
+  }
+  function pic(ctx, i, shift, x, y, w, h, radius) {
+    const im = photoAt(i, shift);
+    ctx.save(); if (radius) { rr(ctx, x, y, w, h, radius); ctx.clip(); }
+    if (im) cover(ctx, im, x, y, w, h); else placeholder(ctx, x, y, w, h);
+    ctx.restore();
+  }
+
+  // ---------------- 9 slide templates ----------------
+  const W = 1080, H = 1080;
+  function kindLabel() { return "Nón bảo hiểm " + (f("f_kind") || "").toLowerCase() + " · " + (f("f_style") || ""); }
+  const TEMPLATES = [
+    { key: "bia", title: "Ảnh bìa", base: 0, draw(ctx, s) {
+      pic(ctx, 0, s, 0, 0, W, H);
+      const g = ctx.createLinearGradient(0, H * 0.55, 0, H); g.addColorStop(0, "rgba(10,25,50,0)"); g.addColorStop(1, "rgba(10,25,50,.88)");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      chip(ctx, "Ảnh thật tại shop", 40, 40, BRAND.yellow, BRAND.ink, 28);
+      let y = text(ctx, f("f_name") || "Tên sản phẩm", 50, H - 300, W - 100, 62, 800, "#fff", 1.12, 2);
+      text(ctx, kindLabel(), 50, y + 10, W - 100, 32, 600, "#dbe7f7", 1.2, 1);
+      if (product.showPrice) {
+        const r = pricing[product.priceCh];
+        if (r && r.price) {
+          ctx.font = `800 64px ${FONT}`; const t = fmt(r.price), tw = ctx.measureText(t).width + 60;
+          ctx.fillStyle = BRAND.yellow; rr(ctx, W - tw - 40, 40, tw, 100, 22); ctx.fill();
+          ctx.fillStyle = BRAND.ink; ctx.textBaseline = "middle"; ctx.fillText(t, W - tw - 10, 92);
+        }
+      }
+      ctx.fillStyle = BRAND.yellow; ctx.fillRect(50, H - 60, 120, 8);
+      ctx.font = `700 28px ${FONT}`; ctx.fillStyle = "#fff"; ctx.textBaseline = "middle"; ctx.textAlign = "right"; ctx.fillText(f("f_shop"), W - 50, H - 56); ctx.textAlign = "left";
+    } },
+    { key: "noibat", title: "Điểm nổi bật", base: 1, needs: () => lines(f("f_features")).length > 0, draw(ctx, s) {
+      ctx.fillStyle = BRAND.paper; ctx.fillRect(0, 0, W, H);
+      pic(ctx, 1, s, 0, 0, W, 520);
+      ctx.fillStyle = BRAND.blue; ctx.fillRect(0, 520, W, 8);
+      text(ctx, "Điểm nổi bật", 60, 560, W - 120, 48, 800, BRAND.blue, 1.1, 1);
+      let y = 640;
+      lines(f("f_features")).slice(0, 4).forEach(l => { checkMark(ctx, 60, y + 2, 44); y = text(ctx, l, 124, y, W - 190, 34, 600, BRAND.ink, 1.25, 2) + 22; });
+      brandBar(ctx, W, H);
+    } },
+    { key: "thongso", title: "Thông số", base: 2, draw(ctx, s) {
+      ctx.fillStyle = BRAND.paper; ctx.fillRect(0, 0, W, H); heading(ctx, "Thông số sản phẩm", W);
+      pic(ctx, 2, s, 60, 180, 400, 520, 24);
+      const rows = [["Dành cho", f("f_kind")], ["Kiểu nón", f("f_style")], ["Cân nặng", f("f_weight") ? f("f_weight") + " g" : ""], ["Vỏ", f("f_shell")], ["Lót", f("f_lining")], ["Kính", f("f_visor")], ["Màu", f("f_colors")], ["Mã", f("f_sku")]].filter(r => r[1]);
+      let y = 190;
+      rows.slice(0, 7).forEach((r, i) => {
+        ctx.fillStyle = i % 2 ? BRAND.paper : BRAND.soft; ctx.fillRect(490, y - 8, W - 550, 74);
+        text(ctx, r[0], 510, y + 8, 160, 26, 600, "#5b6676", 1.2, 1);
+        text(ctx, r[1], 670, y + 6, W - 750, 28, 700, BRAND.ink, 1.15, 2); y += 76;
+      });
+      if (f("f_cert")) { ctx.fillStyle = BRAND.yellow; rr(ctx, 60, 740, W - 120, 120, 20); ctx.fill(); text(ctx, f("f_cert"), 90, 768, W - 180, 30, 700, BRAND.ink, 1.2, 2); }
+      brandBar(ctx, W, H);
+    } },
+    { key: "size", title: "Bảng size", base: 3, needs: () => lines(f("f_sizes")).length > 0, draw(ctx, s) {
+      ctx.fillStyle = BRAND.paper; ctx.fillRect(0, 0, W, H); heading(ctx, "Chọn size theo vòng đầu", W);
+      // hình minh hoạ đo vòng đầu
+      ctx.strokeStyle = BRAND.blue; ctx.lineWidth = 8; ctx.beginPath(); ctx.ellipse(250, 420, 150, 180, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = BRAND.yellow; ctx.lineWidth = 12; ctx.setLineDash([22, 14]); ctx.beginPath(); ctx.ellipse(250, 380, 162, 44, 0, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+      text(ctx, "Quấn thước dây ngang trán, trên tai một chút", 90, 640, 330, 26, 600, "#5b6676", 1.3, 3);
+      let y = 190;
+      lines(f("f_sizes")).slice(0, 6).forEach((l, i) => {
+        ctx.fillStyle = i % 2 ? BRAND.soft : BRAND.paper; rr(ctx, 450, y, W - 510, 100, 16); ctx.fill();
+        const m = l.split(":"); const sz = m.length > 1 ? m[0].trim() : "", rest = m.length > 1 ? m.slice(1).join(":").trim() : l;
+        if (sz) { ctx.fillStyle = BRAND.blue; rr(ctx, 466, y + 16, 90, 68, 14); ctx.fill(); ctx.font = `800 36px ${FONT}`; ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(sz, 511, y + 51); ctx.textAlign = "left"; }
+        text(ctx, rest, sz ? 576 : 476, y + 18, W - (sz ? 650 : 560), 28, 600, BRAND.ink, 1.2, 2); y += 112;
+      });
+      text(ctx, "Kẹt giữa 2 size thì chọn size lớn hơn, nhắn shop để được tư vấn.", 60, 900, W - 120, 28, 600, BRAND.blue, 1.25, 2);
+      brandBar(ctx, W, H);
+    } },
+    { key: "mau", title: "Màu / mẫu", base: 0, draw(ctx, s) {
+      ctx.fillStyle = BRAND.paper; ctx.fillRect(0, 0, W, H); heading(ctx, photos.length > 1 ? "Các mẫu có sẵn" : "Ảnh thật sản phẩm", W);
+      const colors = String(f("f_colors") || "").split(",").map(x => x.trim()).filter(Boolean);
+      const n = Math.max(1, Math.min(6, photos.length || 1)), cols = n <= 2 ? n : n <= 4 ? 2 : 3, rows = Math.ceil(n / cols);
+      const gap = 20, gw = (W - 120 - gap * (cols - 1)) / cols, gh = (H - 180 - 100 - gap * (rows - 1)) / rows;
+      for (let i = 0; i < n; i++) {
+        const cx = 60 + (i % cols) * (gw + gap), cy = 160 + Math.floor(i / cols) * (gh + gap);
+        pic(ctx, i, s, cx, cy, gw, gh, 18);
+        if (colors[i]) { ctx.font = `700 26px ${FONT}`; const tw = ctx.measureText(colors[i]).width + 30; ctx.fillStyle = "rgba(15,76,156,.92)"; rr(ctx, cx + 12, cy + gh - 56, tw, 44, 12); ctx.fill(); ctx.fillStyle = "#fff"; ctx.textBaseline = "middle"; ctx.fillText(colors[i], cx + 27, cy + gh - 34); }
+      }
+      brandBar(ctx, W, H);
+    } },
+    { key: "canhcanh", title: "Cận cảnh", base: 1, draw(ctx, s) {
+      ctx.fillStyle = BRAND.paper; ctx.fillRect(0, 0, W, H);
+      const cap = lines(f("f_details"));
+      const half = (H - 70 - 12) / 2;
+      [0, 1].forEach(k => {
+        const y = k * (half + 12);
+        pic(ctx, 1 + k, s, 0, y, W, half);
+        const c = cap[k] || (k === 0 ? "Chi tiết thật của sản phẩm" : "Chụp tại shop, không chỉnh màu");
+        ctx.font = `700 32px ${FONT}`; const tw = Math.min(W - 80, ctx.measureText(c).width + 40);
+        ctx.fillStyle = "rgba(15,76,156,.93)"; rr(ctx, 30, y + half - 84, tw, 60, 14); ctx.fill();
+        ctx.save(); rr(ctx, 30, y + half - 84, tw, 60, 14); ctx.clip(); ctx.fillStyle = "#fff"; ctx.textBaseline = "middle"; ctx.fillText(c, 50, y + half - 54); ctx.restore();
+      });
+      ctx.fillStyle = BRAND.yellow; ctx.fillRect(0, half, W, 12);
+      brandBar(ctx, W, H);
+    } },
+    { key: "huongdan", title: "Đội nón đúng cách", base: 2, draw(ctx, s) {
+      ctx.fillStyle = BRAND.paper; ctx.fillRect(0, 0, W, H); heading(ctx, "Đội nón đúng cách", W);
+      const steps = ["Chọn đúng size theo vòng đầu, nón ôm vừa, lắc đầu không xoay", "Đội ngay ngắn, vành trước cách chân mày khoảng 2 ngón tay", "Cài quai chắc, chừa vừa 1–2 ngón tay dưới cằm", "Nón đã bị va đập mạnh thì nên thay nón mới"];
+      let y = 180;
+      steps.forEach((st, i) => {
+        ctx.fillStyle = BRAND.soft; rr(ctx, 60, y, W - 120, 150, 20); ctx.fill();
+        ctx.fillStyle = BRAND.blue; ctx.beginPath(); ctx.arc(130, y + 75, 44, 0, Math.PI * 2); ctx.fill();
+        ctx.font = `800 44px ${FONT}`; ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(String(i + 1), 130, y + 77); ctx.textAlign = "left";
+        text(ctx, st, 200, y + 34, W - 300, 32, 600, BRAND.ink, 1.25, 2); y += 172;
+      });
+      brandBar(ctx, W, H);
+    } },
+    { key: "camket", title: "Cam kết shop", base: 3, needs: () => lines(f("f_policy")).length > 0, draw(ctx, s) {
+      pic(ctx, 3, s, 0, 0, W, H);
+      ctx.fillStyle = "rgba(10,30,60,.78)"; ctx.fillRect(0, 0, W, H);
+      text(ctx, "Mua ở " + (f("f_shop") || "shop"), 70, 120, W - 140, 52, 800, "#fff", 1.15, 2);
+      ctx.fillStyle = BRAND.yellow; ctx.fillRect(70, 270, 110, 8);
+      let y = 330;
+      lines(f("f_policy")).slice(0, 5).forEach(l => { checkMark(ctx, 70, y + 2, 48); y = text(ctx, l, 140, y + 2, W - 220, 36, 700, "#fff", 1.25, 2) + 30; });
+      brandBar(ctx, W, H);
+    } },
+    { key: "lienhe", title: "Liên hệ", base: 4, draw(ctx, s) {
+      ctx.fillStyle = BRAND.blue; ctx.fillRect(0, 0, W, H);
+      pic(ctx, 4, s, 540, 0, 540, H);
+      const g = ctx.createLinearGradient(440, 0, 700, 0); g.addColorStop(0, BRAND.blue); g.addColorStop(1, "rgba(15,76,156,0)"); ctx.fillStyle = g; ctx.fillRect(440, 0, 260, H);
+      ctx.fillStyle = BRAND.yellow; ctx.fillRect(70, 150, 14, 280);
+      let y = text(ctx, f("f_shop") || "Siêu thị nón bảo hiểm Bích Lâm", 110, 150, 520, 56, 800, "#fff", 1.12, 4);
+      y = text(ctx, "Nón bảo hiểm trẻ em & người lớn", 110, y + 16, 480, 30, 600, "#cfe0f7", 1.25, 2);
+      y += 60;
+      const info = [["Hotline / Zalo", f("f_phone")], ["Website", (f("f_web") || "").replace(/^https?:\/\//, "")], ["Có mặt trên", "Shopee · TikTok Shop · Facebook · YouTube"]].filter(r => r[1]);
+      info.forEach(r => { text(ctx, r[0], 110, y, 460, 26, 600, BRAND.yellow, 1.2, 1); y = text(ctx, r[1], 110, y + 36, 460, 34, 700, "#fff", 1.2, 2) + 34; });
+    } }
+  ];
+  function fallbackCollage(ctx, s) {
+    ctx.fillStyle = BRAND.paper; ctx.fillRect(0, 0, W, H);
+    const n = Math.max(1, Math.min(4, photos.length));
+    if (n === 1) pic(ctx, 0, s + 1, 0, 0, W, H - 70);
+    else { const gw = (W - 12) / 2, gh = (H - 70 - 12) / 2; for (let i = 0; i < 4; i++) pic(ctx, i, s + 1, (i % 2) * (gw + 12), Math.floor(i / 2) * (gh + 12), gw, gh); }
+    chip(ctx, "Ảnh thật tại shop", 30, 30, BRAND.yellow, BRAND.ink, 28);
+    brandBar(ctx, W, H);
+  }
+  async function generateSlides() {
+    readFields();
+    try { await Promise.all([document.fonts.load(`800 60px ${FONT}`), document.fonts.load(`700 30px ${FONT}`), document.fonts.load(`600 30px ${FONT}`)]); } catch (e) {}
+    product.showPrice = $("g_price").checked; product.priceCh = $("g_priceCh").value || "shopee";
+    slides = TEMPLATES.map((t, i) => {
+      const c = document.createElement("canvas"); c.width = W; c.height = H;
+      const ctx = c.getContext("2d"); const shift = product.shifts[t.key] || 0;
+      const useFallback = t.needs && !t.needs();
+      ctx.save(); if (useFallback) fallbackCollage(ctx, shift + i); else t.draw(ctx, shift); ctx.restore();
+      return { key: t.key, title: useFallback ? "Ảnh ghép thật" : t.title, canvas: c };
+    });
+    slidesDirty = false;
+    renderGallery();
+    setStatus($("genStatus"), photos.length ? "Đã làm xong 9 ảnh." : "Chưa có ảnh chụp: thêm ảnh ở bước 1 để bộ ảnh dùng ảnh thật.", photos.length ? "ok" : "bad");
+  }
+  function renderGallery() {
+    const g = $("gallery"); g.textContent = "";
+    slides.forEach((sl, i) => {
+      const fig = document.createElement("figure");
+      const cap = document.createElement("figcaption");
+      const lab = document.createElement("span"); lab.textContent = (i + 1) + ". " + sl.title;
+      const bx = document.createElement("span"); bx.className = "row";
+      const b1 = document.createElement("button"); b1.type = "button"; b1.textContent = "Đổi ảnh";
+      b1.addEventListener("click", () => { product.shifts[sl.key] = (product.shifts[sl.key] || 0) + 1; generateSlides(); });
+      const b2 = document.createElement("button"); b2.type = "button"; b2.textContent = "Tải";
+      b2.addEventListener("click", async () => { const blob = await toJpeg(sl.canvas); saveFile(fileBase() + "_" + (i + 1) + ".jpg", blob, $("genStatus")); });
+      bx.append(b1, b2); cap.append(lab, bx);
+      sl.canvas.setAttribute("aria-label", sl.title);
+      fig.append(sl.canvas, cap); g.appendChild(fig);
+    });
+  }
+  function toJpeg(c) { return new Promise(r => c.toBlob(r, "image/jpeg", 0.92)); }
+  function slug(s) { return String(s || "san-pham").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "san-pham"; }
+  function fileBase() { return "BichLam_" + slug(f("f_sku") || f("f_name")); }
+  $("genBtn").addEventListener("click", generateSlides);
+  $("g_price").addEventListener("change", generateSlides);
+  $("g_priceCh").addEventListener("change", generateSlides);
+  $("zipBtn").addEventListener("click", async () => {
+    if (!slides.length) await generateSlides();
+    if (typeof JSZip === "undefined") { setStatus($("genStatus"), "Chưa tải được thư viện nén (cần mạng). Bấm \"Tải\" từng ảnh nha.", "bad"); return; }
+    setStatus($("genStatus"), "Đang nén 9 ảnh…");
+    const zip = new JSZip();
+    for (let i = 0; i < slides.length; i++) zip.file(fileBase() + "_" + (i + 1) + ".jpg", await toJpeg(slides[i].canvas));
+    if (Object.keys(texts).length) zip.file(fileBase() + "_noi-dung.txt", allTextsPlain());
+    saveFile(fileBase() + "_bo-anh.zip", await zip.generateAsync({ type: "blob", compression: "STORE" }), $("genStatus"));
+  });
+
+  // ---------------- texts ----------------
+  const LIMITS = { shopee_title: 120, shopee_desc: 3000, tiktok_title: 255, tiktok_desc: 10000, facebook_post: 63206, web_html: 100000 };
+  const LABELS = { shopee_title: "Shopee · Tên sản phẩm", shopee_desc: "Shopee · Mô tả", tiktok_title: "TikTok Shop · Tên sản phẩm", tiktok_desc: "TikTok Shop · Mô tả", facebook_post: "Facebook / Zalo · Bài đăng", web_html: "Website · Đoạn HTML sản phẩm (có dữ liệu cho Google)" };
+  function cut(s, n) { if (s.length <= n) return s; const t = s.slice(0, n); return t.replace(/\s+\S*$/, ""); }
+  function hashtags() {
+    const kid = /trẻ em/i.test(f("f_kind"));
+    return (kid ? ["#nonbaohiemtreem", "#mubaohiemtreem", "#nonchobe"] : ["#nonbaohiem", "#mubaohiem"]).concat(["#nonbaohiem34", "#BichLam"].filter((x, i) => i || /3\/4/.test(f("f_style"))));
+  }
+  function specLines() {
+    return [["Dành cho", f("f_kind")], ["Kiểu", f("f_style")], ["Màu / mẫu", f("f_colors")], ["Cân nặng", f("f_weight") ? f("f_weight") + " g" : ""], ["Vỏ", f("f_shell")], ["Lót", f("f_lining")], ["Kính", f("f_visor")], ["Mã sản phẩm", f("f_sku")]].filter(r => r[1]).map(r => "- " + r[0] + ": " + r[1]);
+  }
+  function buildTexts() {
+    readFields();
+    const name = (f("f_name") || "Nón bảo hiểm").trim(), shop = f("f_shop") || "Bích Lâm";
+    const feats = lines(f("f_features")), sizes = lines(f("f_sizes")), pol = lines(f("f_policy"));
+    const sizeShort = sizes.map(s => s.split(":")[0].trim()).filter(s => s.length <= 4).join("/");
+    const colorShort = String(f("f_colors") || "").split(",").map(x => x.trim()).filter(Boolean).slice(0, 3).join(", ");
+    const kindTxt = /nón bảo hiểm/i.test(name) ? "" : " nón bảo hiểm " + (f("f_kind") || "").toLowerCase();
+    const titleCore = (name + kindTxt + (/(3\/4|nửa đầu|fullface|lật hàm)/i.test(name) ? "" : " " + f("f_style")) + (feats[0] ? ", " + feats[0].toLowerCase() : "")).replace(/\s+/g, " ").trim();
+    const shopeeTitle = cut(titleCore + (sizeShort ? " size " + sizeShort : "") + (colorShort ? " nhiều màu" : ""), LIMITS.shopee_title);
+    const tiktokTitle = cut(titleCore + (sizeShort ? ", size " + sizeShort : "") + (colorShort ? ", màu " + colorShort : "") + " - " + shop, LIMITS.tiktok_title);
+    const sec = (h, arr) => arr.length ? "\n" + h + "\n" + arr.join("\n") + "\n" : "";
+    const cert = f("f_cert") ? "\n" + f("f_cert") + "\n" : "";
+    const desc = [
+      name.toUpperCase(),
+      "Ảnh trong bài là ảnh chụp thật tại " + shop + ".",
+      sec("ĐIỂM NỔI BẬT", feats.map(x => "- " + x)),
+      sec("THÔNG SỐ", specLines()),
+      cert,
+      sec("BẢNG SIZE (đo vòng đầu ngang trán, trên tai một chút)", sizes.map(x => "- " + x)),
+      sizes.length ? "Kẹt giữa 2 size thì chọn size lớn hơn hoặc nhắn shop tư vấn.\n" : "",
+      sec("HƯỚNG DẪN ĐỘI ĐÚNG", ["- Nón ôm vừa đầu, lắc đầu không xoay", "- Vành trước cách chân mày khoảng 2 ngón tay", "- Cài quai chắc, chừa 1–2 ngón tay dưới cằm", "- Nón đã bị va đập mạnh thì nên thay mới"]),
+      sec("CAM KẾT CỦA SHOP", pol.map(x => "- " + x)),
+      "\n" + hashtags().join(" ")
+    ].join("\n").replace(/\n{3,}/g, "\n\n").trim();
+    const fbPrice = pricing.facebook && pricing.facebook.price ? "Giá: " + fmt(pricing.facebook.price) + (pricing.facebook.listPrice ? " (giá gốc " + fmt(pricing.facebook.listPrice) + ")" : "") : "";
+    const fb = [
+      (f("v_hook") || name) + "",
+      "",
+      name + " - ảnh chụp thật tại shop.",
+      feats.length ? "\n" + feats.slice(0, 5).map(x => "✔️ " + x).join("\n") : "",
+      sizes.length ? "\n📏 Size: " + sizes.join(" | ") : "",
+      colorShort ? "🎨 Màu: " + f("f_colors") : "",
+      fbPrice ? "\n💰 " + fbPrice : "",
+      pol.length ? "\n" + pol.map(x => "• " + x).join("\n") : "",
+      "\n📩 Nhắn tin hoặc gọi/Zalo " + (f("f_phone") || "[ĐIỀN SỐ]") + " để chọn size.",
+      "\n" + hashtags().join(" ")
+    ].filter(x => x !== "").join("\n").replace(/\n{3,}/g, "\n\n").trim();
+    const webPrice = pricing.web && pricing.web.price ? Math.round(pricing.web.price) : 0;
+    const ld = { "@context": "https://schema.org", "@type": "Product", name, brand: { "@type": "Brand", name: shop }, description: (feats.join(". ") || name).slice(0, 500) };
+    if (f("f_sku")) ld.sku = f("f_sku");
+    if (webPrice) ld.offers = { "@type": "Offer", priceCurrency: "VND", price: webPrice, availability: "https://schema.org/InStock" };
+    const web = `<article class="san-pham">
+  <h1>${esc(name)}</h1>
+  ${webPrice ? `<p class="gia">${esc(fmt(webPrice))}</p>` : ""}
+  <p>Ảnh chụp thật tại ${esc(shop)}.</p>
+  ${feats.length ? `<h2>Điểm nổi bật</h2>\n  <ul>\n${feats.map(x => "    <li>" + esc(x) + "</li>").join("\n")}\n  </ul>` : ""}
+  ${specLines().length ? `<h2>Thông số</h2>\n  <ul>\n${specLines().map(x => "    <li>" + esc(x.slice(2)) + "</li>").join("\n")}\n  </ul>` : ""}
+  ${f("f_cert") ? `<p>${esc(f("f_cert"))}</p>` : ""}
+  ${sizes.length ? `<h2>Bảng size</h2>\n  <ul>\n${sizes.map(x => "    <li>" + esc(x) + "</li>").join("\n")}\n  </ul>` : ""}
+  ${pol.length ? `<h2>Cam kết của shop</h2>\n  <ul>\n${pol.map(x => "    <li>" + esc(x) + "</li>").join("\n")}\n  </ul>` : ""}
+</article>
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}<\/script>`.replace(/\n\s*\n/g, "\n");
+    texts = { shopee_title: shopeeTitle, shopee_desc: cut(desc, LIMITS.shopee_desc), tiktok_title: tiktokTitle, tiktok_desc: desc, facebook_post: fb, web_html: web };
+    textsDirty = false;
+  }
+  function renderOutputs() {
+    const box = $("outputs"); box.textContent = "";
+    Object.keys(LABELS).forEach(k => {
+      const d = document.createElement("div"); d.className = "out";
+      const head = document.createElement("div"); head.className = "out-head";
+      const lab = document.createElement("label"); lab.htmlFor = "t_" + k; lab.textContent = LABELS[k];
+      const right = document.createElement("span"); right.className = "row";
+      const cnt = document.createElement("span"); cnt.className = "count";
+      const cp = document.createElement("button"); cp.type = "button"; cp.textContent = "Sao chép";
+      right.append(cnt, cp); head.append(lab, right);
+      const ta = document.createElement("textarea"); ta.id = "t_" + k; ta.value = texts[k] || "";
+      if (/title/.test(k)) ta.style.minHeight = "60px";
+      if (/desc|post|html/.test(k)) ta.style.minHeight = "220px";
+      const upd = () => { const n = ta.value.length; cnt.textContent = n + "/" + LIMITS[k] + " ký tự"; cnt.classList.toggle("over", n > LIMITS[k]); texts[k] = ta.value; };
+      ta.addEventListener("input", upd); upd();
+      cp.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(ta.value); cp.textContent = "Đã chép"; }
+        catch (e) { ta.focus(); ta.select(); cp.textContent = "Bấm Ctrl+C"; }
+        setTimeout(() => cp.textContent = "Sao chép", 1600);
+      });
+      d.append(head, ta); box.appendChild(d);
+    });
+  }
+  function allTextsPlain() { return Object.keys(LABELS).map(k => "===== " + LABELS[k] + " =====\n" + (texts[k] || "")).join("\n\n"); }
+  $("regenText").addEventListener("click", () => { renderPricing(true); buildTexts(); renderOutputs(); setStatus($("textStatus"), "Đã tạo lại từ thông tin sản phẩm.", "ok"); });
+
+  // Claude viết lại (nếu được phép)
+  let samplePromise = null;
+  function getSample() { if (!samplePromise) samplePromise = (window.claude && typeof window.claude.use === "function") ? window.claude.use("sample").catch(() => null) : Promise.resolve(null); return samplePromise; }
+  $("aiText").addEventListener("click", async () => {
+    const sample = await getSample(); if (!sample) return;
+    const btn = $("aiText"); btn.disabled = true; setStatus($("textStatus"), "Claude đang viết lại…");
+    const facts = { ten: f("f_name"), danh_cho: f("f_kind"), kieu: f("f_style"), mau: f("f_colors"), size: lines(f("f_sizes")), can_nang_g: f("f_weight"), vo: f("f_shell"), lot: f("f_lining"), kinh: f("f_visor"), chung_nhan: f("f_cert"), diem_noi_bat: lines(f("f_features")), cam_ket: lines(f("f_policy")), shop: f("f_shop"), hotline: f("f_phone") };
+    const prompt = `Bạn viết nội dung bán nón bảo hiểm cho shop "${f("f_shop")}". Giọng thân thiện miền Nam, dễ hiểu.
+QUY TẮC BẮT BUỘC: chỉ dùng thông tin trong DỮ LIỆU; không thêm công dụng, số liệu, chứng nhận, cam kết hay so sánh nào không có trong dữ liệu; không nói "an toàn tuyệt đối", "số 1", "tốt nhất". Không bịa giá.
+DỮ LIỆU: ${JSON.stringify(facts)}
+Trả về đúng một object JSON, không kèm chữ nào khác, có các khoá:
+"shopee_title" (tối đa 120 ký tự, có từ khoá chính ở đầu),
+"shopee_desc" (tối đa 2500 ký tự, chia mục rõ ràng, cuối có 5 hashtag),
+"tiktok_title" (tối đa 200 ký tự),
+"tiktok_desc" (tối đa 2500 ký tự),
+"facebook_post" (tối đa 900 ký tự, có câu mở đầu thu hút, gạch đầu dòng, lời mời nhắn tin).`;
+    try {
+      const res = await sample(prompt, { modelTier: "default" });
+      const m = String(res.text || "").match(/\{[\s\S]*\}/);
+      const obj = m ? JSON.parse(m[0]) : null;
+      if (!obj) throw { message: "Claude trả về không đúng dạng, thử lại sau nha." };
+      ["shopee_title","shopee_desc","tiktok_title","tiktok_desc","facebook_post"].forEach(k => { if (typeof obj[k] === "string" && obj[k].trim()) texts[k] = cut(obj[k].trim(), LIMITS[k]); });
+      renderOutputs(); setStatus($("textStatus"), "Claude đã viết lại. Đọc kỹ, sửa chỗ chưa đúng rồi hãy đăng.", "ok");
+    } catch (e) {
+      if (e && e.code === "not_granted") { btn.hidden = true; setStatus($("textStatus"), "Chưa cho phép trang hỏi Claude, nên dùng bản tự tạo."); }
+      else if (e && e.code === "rate_limited") setStatus($("textStatus"), "Đang hỏi nhiều quá, đợi 1 phút rồi bấm lại.", "bad");
+      else setStatus($("textStatus"), (e && e.message) || "Không viết lại được, dùng bản tự tạo nha.", "bad");
+    }
+    btn.disabled = false;
+  });
+
+  // ---------------- video ----------------
+  const VW = 1080, VH = 1920, PER = 3.0, INTRO = 0, OUTRO = 2.6;
+  function videoDuration() { return slides.length * PER + OUTRO; }
+  function drawVideoFrame(t) {
+    const c = $("videoCanvas"), ctx = c.getContext("2d");
+    ctx.fillStyle = BRAND.blueDark; ctx.fillRect(0, 0, VW, VH);
+    if (!slides.length) { text(ctx, "Làm bộ 9 ảnh trước nha", 80, 900, VW - 160, 56, 800, "#fff"); return; }
+    const total = slides.length * PER;
+    const drawSlide = (i, alpha, local) => {
+      const sl = slides[i].canvas; const z = 1 + 0.05 * (local / PER);
+      ctx.save(); ctx.globalAlpha = alpha;
+      ctx.filter = "blur(36px) brightness(.55)"; cover(ctx, sl, -60, -60, VW + 120, VH + 120); ctx.filter = "none";
+      const size = 1000 * z, x = (VW - size) / 2, y = 420 + (1000 - size) / 2;
+      ctx.shadowColor = "rgba(0,0,0,.45)"; ctx.shadowBlur = 40; ctx.drawImage(sl, x, y, size, size); ctx.shadowBlur = 0;
+      ctx.restore();
+    };
+    if (t < total) {
+      const i = Math.min(slides.length - 1, Math.floor(t / PER)), local = t - i * PER, fade = 0.45;
+      drawSlide(i, 1, local);
+      if (local > PER - fade && i + 1 < slides.length) drawSlide(i + 1, (local - (PER - fade)) / fade, 0);
+      // chữ trên
+      const top = t < 3 && f("v_hook") ? f("v_hook") : (f("f_name") || "");
+      ctx.fillStyle = "rgba(0,0,0,.35)"; rr(ctx, 60, 130, VW - 120, 230, 28); ctx.fill();
+      text(ctx, top, 100, 165, VW - 200, 58, 800, "#fff", 1.15, 3);
+      // chữ dưới
+      ctx.fillStyle = BRAND.yellow; rr(ctx, 60, 1500, VW - 120, 110, 26); ctx.fill();
+      ctx.font = `800 44px ${FONT}`; ctx.fillStyle = BRAND.ink; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(slides[i].title === "Ảnh bìa" ? "Ảnh thật tại shop" : slides[i].title, VW / 2, 1557); ctx.textAlign = "left";
+      ctx.font = `700 40px ${FONT}`; ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.fillText(f("f_shop") || "", VW / 2, 1700); ctx.textAlign = "left";
+      // thanh tiến độ
+      ctx.fillStyle = "rgba(255,255,255,.25)"; ctx.fillRect(60, 1800, VW - 120, 8); ctx.fillStyle = BRAND.yellow; ctx.fillRect(60, 1800, (VW - 120) * Math.min(1, t / videoDuration()), 8);
+    } else {
+      const k = Math.min(1, (t - total) / 0.4);
+      ctx.fillStyle = BRAND.blue; ctx.fillRect(0, 0, VW, VH);
+      ctx.globalAlpha = k;
+      ctx.fillStyle = BRAND.yellow; ctx.fillRect(100, 640, 140, 12);
+      let y = text(ctx, f("v_cta") || "Nhắn shop để chọn size", 100, 700, VW - 200, 72, 800, "#fff", 1.15, 4);
+      y = text(ctx, f("f_shop") || "", 100, y + 50, VW - 200, 46, 700, BRAND.yellow, 1.2, 2);
+      if (f("f_phone")) text(ctx, "Hotline / Zalo: " + f("f_phone"), 100, y + 30, VW - 200, 44, 600, "#fff", 1.2, 1);
+      ctx.globalAlpha = 1;
+    }
+  }
+  let playing = null;
+  function play(record) {
+    return new Promise((resolve) => {
+      if (playing) cancelAnimationFrame(playing);
+      const dur = videoDuration(), t0 = performance.now();
+      const step = (now) => {
+        const t = (now - t0) / 1000;
+        drawVideoFrame(Math.min(t, dur));
+        if (t < dur) playing = requestAnimationFrame(step); else { playing = null; resolve(); }
+      };
+      playing = requestAnimationFrame(step);
+    });
+  }
+  $("previewVideo").addEventListener("click", async () => { readFields(); if (!slides.length || slidesDirty) await generateSlides(); setStatus($("videoStatus"), "Đang phát thử…"); await play(); setStatus($("videoStatus"), "Phát xong. Bấm \"Xuất video\" để lưu file."); });
+  $("recordVideo").addEventListener("click", async () => {
+    readFields(); if (!slides.length || slidesDirty) await generateSlides();
+    const c = $("videoCanvas");
+    if (!c.captureStream || typeof MediaRecorder === "undefined") { setStatus($("videoStatus"), "Trình duyệt này không quay video được. Mở bằng Chrome hoặc Edge trên máy tính nha.", "bad"); return; }
+    const types = ["video/mp4;codecs=avc1.42E01E", "video/mp4", "video/webm;codecs=vp9", "video/webm"];
+    const type = types.find(t => MediaRecorder.isTypeSupported(t)) || "";
+    const ext = type.startsWith("video/mp4") ? "mp4" : "webm";
+    const stream = c.captureStream(30), rec = new MediaRecorder(stream, type ? { mimeType: type, videoBitsPerSecond: 6000000 } : undefined), chunks = [];
+    rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    const done = new Promise(r => rec.onstop = r);
+    $("recordVideo").disabled = true; $("previewVideo").disabled = true;
+    setStatus($("videoStatus"), "Đang quay video (" + Math.round(videoDuration()) + " giây), để yên tab này nha…");
+    drawVideoFrame(0); rec.start(500); await play(); await new Promise(r => setTimeout(r, 300)); rec.stop(); await done;
+    stream.getTracks().forEach(t => t.stop());
+    const blob = new Blob(chunks, { type: type || "video/webm" });
+    await saveFile(fileBase() + "_video." + ext, blob, $("videoStatus"), ext === "webm" ? " File .webm: TikTok/Facebook trên máy tính nhận được; nếu app điện thoại không nhận thì đổi sang mp4 bằng CapCut." : "");
+    $("recordVideo").disabled = false; $("previewVideo").disabled = false;
+  });
+
+  // ---------------- saving files ----------------
+  let dlPromise = null;
+  function getDownloads() { if (!dlPromise) dlPromise = (window.claude && typeof window.claude.use === "function") ? window.claude.use("downloads").catch(() => null) : Promise.resolve(null); return dlPromise; }
+  async function saveFile(name, blob, statusEl, extra) {
+    try {
+      const dl = await getDownloads();
+      if (dl) await dl.save({ filename: name, data: blob });
+      else { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+      setStatus(statusEl, "Đã lưu " + name + "." + (extra || ""), "ok");
+    } catch (e) {
+      const c = e && e.code;
+      setStatus(statusEl, c === "declined" ? "Anh/chị đã bấm không lưu." : c === "host_unavailable" ? "App này không lưu file được, mở bằng trình duyệt hoặc máy tính nha." : c === "rate_limited" ? "Đang có hộp lưu file mở, đợi chút rồi bấm lại." : "Không lưu được: " + ((e && e.message) || "lỗi không rõ"), "bad");
+    }
+  }
+
+  // ---------------- local storage (IndexedDB) ----------------
+  let dbp = null;
+  function idb() {
+    if (!dbp) dbp = new Promise((res, rej) => {
+      try { const r = indexedDB.open("bichlam-dang-sp", 1); r.onupgradeneeded = () => { r.result.createObjectStore("products", { keyPath: "id" }); }; r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }
+      catch (e) { rej(e); }
+    });
+    return dbp;
+  }
+  async function dbDo(mode, fn) { const db = await idb(); return new Promise((res, rej) => { const tx = db.transaction("products", mode); const st = tx.objectStore("products"); const out = fn(st); tx.oncomplete = () => res(out && out.result !== undefined ? out.result : out); tx.onerror = () => rej(tx.error); }); }
+  async function saveProduct() {
+    readFields(); renderPricing(true);
+    if (!f("f_name")) { setStatus($("topStatus"), "Nhập tên sản phẩm trước khi lưu nha.", "bad"); showTab("sp"); return; }
+    product.updated = Date.now(); product.texts = texts;
+    const rec = JSON.parse(JSON.stringify(product)); rec.photos = photos.map(p => ({ id: p.id, blob: p.blob }));
+    rec.price = pricing.shopee && pricing.shopee.price || 0;
+    try { await dbDo("readwrite", st => st.put(rec)); setStatus($("topStatus"), "Đã lưu \"" + f("f_name") + "\" vào kho trên máy này.", "ok"); }
+    catch (e) { setStatus($("topStatus"), "Trình duyệt không cho lưu (chế độ ẩn danh?). Dùng nút Sao lưu ở tab Kho nha.", "bad"); }
+  }
+  async function listProducts() { try { const all = await dbDo("readonly", st => st.getAll()); return (all || []).sort((a, b) => b.updated - a.updated); } catch (e) { return null; } }
+  async function loadProduct(rec) {
+    photos.forEach(p => URL.revokeObjectURL(p.url)); photos = [];
+    product = Object.assign(newProduct(), JSON.parse(JSON.stringify({ ...rec, photos: undefined })));
+    for (const p of (rec.photos || [])) { try { await addPhotoBlob(p.blob, p.id); } catch (e) {} }
+    FIELD_IDS.forEach(id => { if ($(id)) $(id).value = product.fields[id] != null ? product.fields[id] : $(id).defaultValue; });
+    writeFields(); $("g_priceCh").value = product.priceCh || "shopee";
+    texts = product.texts || {}; slides = []; slidesDirty = true; textsDirty = !Object.keys(texts).length;
+    renderPhotos(); renderChannels(); renderPricing();
+  }
+  async function renderSaved() {
+    const box = $("savedList"); box.textContent = "";
+    const all = await listProducts();
+    if (all === null) { box.innerHTML = "<p class='empty'>Trình duyệt này không cho lưu dữ liệu (có thể đang ở chế độ ẩn danh).</p>"; return; }
+    if (!all.length) { box.innerHTML = "<p class='empty'>Chưa có sản phẩm nào. Làm xong bước 1–5 rồi bấm \"Lưu sản phẩm\" là sản phẩm hiện ở đây.</p>"; return; }
+    all.forEach(rec => {
+      const it = document.createElement("div"); it.className = "saved-item";
+      const meta = document.createElement("div"); meta.className = "meta";
+      const b = document.createElement("b"); b.textContent = (rec.fields && rec.fields.f_name) || "(chưa đặt tên)";
+      const sp = document.createElement("span"); sp.textContent = (rec.photos ? rec.photos.length : 0) + " ảnh · giá Shopee " + fmt(rec.price || 0) + " · lưu " + new Date(rec.updated).toLocaleString("vi-VN");
+      meta.append(b, sp);
+      const acts = document.createElement("div"); acts.className = "row";
+      const open = document.createElement("button"); open.type = "button"; open.textContent = "Mở"; open.addEventListener("click", async () => { await loadProduct(rec); showTab("sp"); setStatus($("topStatus"), "Đã mở \"" + b.textContent + "\".", "ok"); });
+      const del = document.createElement("button"); del.type = "button"; del.className = "danger"; del.textContent = "Xoá";
+      del.addEventListener("click", async () => {
+        if (del.dataset.armed) { await dbDo("readwrite", st => st.delete(rec.id)); renderSaved(); return; }
+        del.dataset.armed = "1"; del.textContent = "Bấm lần nữa để xoá"; setTimeout(() => { if (del.isConnected) { delete del.dataset.armed; del.textContent = "Xoá"; } }, 4000);
+      });
+      acts.append(open, del); it.append(meta, acts); box.appendChild(it);
+    });
+  }
+  const blobToData = (b) => new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b); });
+  $("exportBtn").addEventListener("click", async () => {
+    const all = await listProducts() || [];
+    const out = [];
+    for (const r of all) out.push({ ...r, photos: await Promise.all((r.photos || []).map(async p => ({ id: p.id, data: await blobToData(p.blob) }))) });
+    const d = new Date(), p2 = n => String(n).padStart(2, "0");
+    saveFile("BichLam_kho-san-pham_" + d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + ".json", new Blob([JSON.stringify({ app: "bichlam-dang-sp", v: 1, products: out })], { type: "application/json" }), $("topStatus"));
+  });
+  $("importBtn").addEventListener("click", () => $("importInput").click());
+  $("importInput").addEventListener("change", async (e) => {
+    const file = e.target.files[0]; e.target.value = ""; if (!file) return;
+    try {
+      const data = JSON.parse(await file.text()); let n = 0;
+      for (const r of (data.products || [])) {
+        const ph = [];
+        for (const p of (r.photos || [])) { if (typeof p.data === "string" && p.data.startsWith("data:image/")) ph.push({ id: p.id || uid(), blob: await (await fetch(p.data)).blob() }); }
+        await dbDo("readwrite", st => st.put({ ...r, photos: ph })); n++;
+      }
+      setStatus($("topStatus"), "Đã nhập " + n + " sản phẩm.", "ok"); renderSaved();
+    } catch (err) { setStatus($("topStatus"), "File sao lưu không đọc được. Chọn đúng file .json tool đã xuất nha.", "bad"); }
+  });
+  $("saveBtn").addEventListener("click", saveProduct);
+  $("saveBtn2").addEventListener("click", saveProduct);
+  $("newBtn").addEventListener("click", () => {
+    const b = $("newBtn");
+    if (!b.dataset.armed && (photos.length || f("f_name"))) { b.dataset.armed = "1"; b.textContent = "Bấm lần nữa (chưa lưu sẽ mất)"; setTimeout(() => { delete b.dataset.armed; b.textContent = "Sản phẩm mới"; }, 4000); return; }
+    delete b.dataset.armed; b.textContent = "Sản phẩm mới";
+    const keep = { f_shop: f("f_shop"), f_phone: f("f_phone"), f_web: f("f_web"), f_policy: f("f_policy"), p_extra: f("p_extra"), p_ads: f("p_ads"), p_margin: f("p_margin"), v_cta: f("v_cta") };
+    const keepCh = product.channels.map(c => ({ ...c, refs: "" }));
+    photos.forEach(p => URL.revokeObjectURL(p.url)); photos = [];
+    product = newProduct(); product.channels = keepCh;
+    FIELD_IDS.forEach(id => { if ($(id)) $(id).value = keep[id] != null ? keep[id] : $(id).defaultValue; });
+    readFields(); texts = {}; slides = []; renderPhotos(); renderChannels(); renderPricing(); showTab("sp");
+    setStatus($("topStatus"), "Đã mở trang trống, giữ lại thông tin shop và cài đặt phí.", "ok");
+  });
+
+  // ---------------- app install ----------------
+  (async () => {
+    if (!(window.claude && typeof window.claude.use === "function")) return;
+    try {
+      const desktop = await window.claude.use("desktop");
+      if (desktop && desktop.install && (await desktop.install.state()) === "available") {
+        const b = $("installBtn"); b.hidden = false;
+        b.addEventListener("click", () => desktop.install.request().catch(() => setStatus($("topStatus"), "Chưa cài được. Mở trang này trong app Claude trên máy tính rồi bấm lại nha.", "bad")));
+      }
+    } catch (e) {}
+  })();
+  getSample().then(s => { if (s) $("aiText").hidden = false; });
+
+  // ---------------- start: ví dụ mẫu ----------------
+  function sampleData() {
+    const set = { f_name: "Nón bảo hiểm trẻ em 3/4 (ví dụ mẫu)", f_colors: "Xanh dương, Hồng", f_sizes: "S: vòng đầu 50–52 cm\nM: vòng đầu 52–54 cm", f_weight: "380", f_shell: "nhựa ABS", f_lining: "mút xốp, lót vải", f_visor: "kính trong",
+      f_features: "Quai cài khoá bấm\nLót vải tháo ra giặt được\nCó lỗ thông gió phía trước", f_details: "Lót bên trong\nKhoá quai bấm", p_cost: "95000" };
+    Object.entries(set).forEach(([k, v]) => { $(k).value = v; });
+    product.channels[0].refs = "149k, 159k, 165k, 179k, 189k, 199k";
+    product.channels[1].refs = "145k, 155k, 169k, 175k";
+  }
+  function samplePhoto(hue, label) {
+    const c = document.createElement("canvas"); c.width = 900; c.height = 900; const x = c.getContext("2d");
+    const g = x.createLinearGradient(0, 0, 0, 900); g.addColorStop(0, "#e6edf5"); g.addColorStop(1, "#c3cfdd"); x.fillStyle = g; x.fillRect(0, 0, 900, 900);
+    x.fillStyle = `hsl(${hue} 70% 50%)`; x.beginPath(); x.ellipse(450, 520, 270, 250, 0, Math.PI, 0); x.lineTo(720, 620); x.quadraticCurveTo(450, 680, 180, 620); x.closePath(); x.fill();
+    x.fillStyle = "rgba(255,255,255,.3)"; x.beginPath(); x.ellipse(370, 380, 90, 45, -0.5, 0, Math.PI * 2); x.fill();
+    x.fillStyle = "#26313f"; x.beginPath(); x.moveTo(230, 540); x.quadraticCurveTo(450, 490, 670, 540); x.lineTo(660, 620); x.quadraticCurveTo(450, 590, 240, 620); x.closePath(); x.fill();
+    x.fillStyle = "#3a4656"; x.font = `700 40px ${FONT}`; x.textAlign = "center"; x.fillText(label, 450, 120);
+    return new Promise(r => c.toBlob(r, "image/jpeg", 0.85));
+  }
+  (async () => {
+    // tuỳ chọn giá theo kênh cho ảnh bìa
+    CHANNEL_DEFAULTS.forEach(c => { const o = document.createElement("option"); o.value = c.id; o.textContent = "Giá " + c.name; $("g_priceCh").appendChild(o); });
+    sampleData();
+    for (const [h, l] of [[210, "ẢNH MẪU 1"], [330, "ẢNH MẪU 2"], [210, "ẢNH MẪU 3"], [45, "ẢNH MẪU 4"], [140, "ẢNH MẪU 5"]]) { try { await addPhotoBlob(await samplePhoto(h, l)); } catch (e) {} }
+    readFields(); renderPhotos(); renderChannels(); renderPricing();
+    setStatus($("topStatus"), "Đang hiện ví dụ mẫu. Bấm \"Sản phẩm mới\" (2 lần) rồi nhập nón thật của shop.");
+  })();
+})();
+</script>

@@ -1,0 +1,674 @@
+<title>Gắn Logo Bích Lâm</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: thanh cài đặt bên trái, khung xem trước + dải ảnh bên phải; điện thoại thì xếp dọc */
+:root {
+  --bg: #f3f5f8;
+  --panel: #ffffff;
+  --fg: #16202e;
+  --muted: #5b6676;
+  --line: #dde2ea;
+  --accent: #0f4c9c;      /* xanh nón bảo hiểm */
+  --accent-fg: #ffffff;
+  --hi: #f5b700;          /* vàng phản quang */
+  --hi-fg: #1b1400;
+  --ok: #157a3c;
+  --warn-bg: #fff6d6;
+  --warn-fg: #6b4e00;
+  --checker: #e6e9ef;
+  --font: "Be Vietnam Pro", "Segoe UI", Roboto, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141b; --panel: #171e28; --fg: #e8edf4; --muted: #9aa6b6; --line: #2a3443;
+    --accent: #5b9bf0; --accent-fg: #07121f; --hi: #f5b700; --hi-fg: #1b1400; --ok: #4cc27a;
+    --warn-bg: #2e2810; --warn-fg: #f3d77a; --checker: #222b37; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141b; --panel: #171e28; --fg: #e8edf4; --muted: #9aa6b6; --line: #2a3443;
+  --accent: #5b9bf0; --accent-fg: #07121f; --hi: #f5b700; --hi-fg: #1b1400; --ok: #4cc27a;
+  --warn-bg: #2e2810; --warn-fg: #f3d77a; --checker: #222b37; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 40px;
+}
+.wrap { max-width: 1200px; margin: 0 auto; display: grid; gap: 18px; }
+header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px; }
+h1 { margin: 0; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.01em; text-wrap: balance; }
+h1 .stripe { display: inline-block; background: var(--hi); color: var(--hi-fg); padding: 0 8px; border-radius: 4px; margin-right: 6px; }
+header p { margin: 4px 0 0; color: var(--muted); max-width: 62ch; }
+.main { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 880px) { .main { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 14px; min-width: 0; }
+.step { display: grid; gap: 10px; }
+.step + .step { border-top: 1px solid var(--line); padding-top: 14px; }
+.step h2 { margin: 0; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; display: flex; gap: 8px; align-items: center; }
+.step h2 b { background: var(--accent); color: var(--accent-fg); border-radius: 4px; padding: 1px 7px; letter-spacing: 0.04em; }
+label { font-size: 0.86rem; font-weight: 600; display: grid; gap: 4px; }
+label small { font-weight: 400; color: var(--muted); }
+input[type=text], select, textarea {
+  font: inherit; font-size: 0.92rem; padding: 8px 10px; border: 1px solid var(--line); border-radius: 7px;
+  background: var(--bg); color: var(--fg); width: 100%;
+}
+textarea { resize: vertical; min-height: 56px; }
+input[type=range] { width: 100%; accent-color: var(--accent); }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.rangeval { font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 500; }
+.check { display: flex; gap: 8px; align-items: flex-start; font-weight: 500; }
+.check input { margin-top: 4px; accent-color: var(--accent); }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { flex: 1 1 auto; }
+button, .btn {
+  font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer; border-radius: 7px; padding: 8px 12px;
+  border: 1px solid var(--line); background: var(--panel); color: var(--fg);
+}
+button:hover { border-color: var(--accent); }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--hi); outline-offset: 2px; }
+button[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+button.big { padding: 12px 16px; font-size: 1rem; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.grid9 { display: grid; grid-template-columns: repeat(3, 44px); gap: 4px; }
+.grid9 button { height: 34px; padding: 0; font-size: 0.75rem; }
+.drop {
+  border: 2px dashed var(--line); border-radius: 10px; padding: 18px; text-align: center; cursor: pointer;
+  color: var(--muted); display: grid; gap: 6px; justify-items: center;
+}
+.drop.over { border-color: var(--accent); color: var(--fg); }
+.drop strong { color: var(--fg); }
+.logo-preview { display: flex; gap: 10px; align-items: center; }
+.logo-preview canvas { max-width: 140px; max-height: 60px; background: repeating-conic-gradient(var(--checker) 0 25%, transparent 0 50%) 0 0/12px 12px; border-radius: 6px; border: 1px solid var(--line); }
+.stage { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: grid; gap: 12px; min-width: 0; }
+.stage-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.stage-top .name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1 1 160px; }
+.canvas-box { display: grid; place-items: center; background: repeating-conic-gradient(var(--checker) 0 25%, transparent 0 50%) 0 0/20px 20px; border-radius: 8px; padding: 10px; min-height: 240px; }
+#preview { max-width: 100%; max-height: 62vh; height: auto; box-shadow: 0 2px 14px rgba(0,0,0,.18); }
+.strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+.thumb { position: relative; flex: 0 0 auto; width: 84px; height: 84px; border-radius: 7px; overflow: hidden; border: 2px solid transparent; padding: 0; background: var(--checker); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb[aria-current="true"] { border-color: var(--hi); }
+.thumb .x { position: absolute; top: 2px; right: 2px; width: 20px; height: 20px; border-radius: 50%; padding: 0; font-size: 12px; line-height: 1; background: rgba(0,0,0,.6); color: #fff; border: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--hi); color: var(--hi-fg); }
+.note { background: var(--warn-bg); color: var(--warn-fg); border-radius: 8px; padding: 10px 12px; font-size: 0.86rem; }
+.status { font-size: 0.88rem; color: var(--muted); min-height: 1.4em; }
+.status.ok { color: var(--ok); font-weight: 600; }
+.meta-list { margin: 0; padding: 0; list-style: none; font-size: 0.84rem; display: grid; gap: 2px; }
+.meta-list li { display: grid; grid-template-columns: 110px minmax(0,1fr); gap: 8px; }
+.meta-list span:first-child { color: var(--muted); }
+.meta-list span:last-child { overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1><span class="stripe">Bích Lâm</span>Gắn logo &amp; bản quyền ảnh</h1>
+      <p>Thả cả lô ảnh sản phẩm, đóng logo shop, ghi tên tác giả và bản quyền vào thông tin ảnh, rồi tải về. Ảnh xử lý ngay trên máy, không gửi đi đâu.</p>
+    </div>
+    <span class="tag" id="countTag">0 ảnh</span>
+  </header>
+
+  <div class="main">
+    <form class="panel" id="settings" autocomplete="off" onsubmit="return false">
+      <section class="step">
+        <h2><b>Bước 1</b> Thả ảnh</h2>
+        <div class="drop" id="drop" tabindex="0" role="button" aria-label="Chọn ảnh sản phẩm">
+          <strong>Bấm để chọn ảnh, hoặc kéo thả vào đây</strong>
+          <span>JPG, PNG, WEBP · chọn nhiều ảnh một lần</span>
+        </div>
+        <input type="file" id="fileInput" accept="image/*" multiple hidden>
+      </section>
+
+      <section class="step">
+        <h2><b>Bước 2</b> Logo</h2>
+        <div class="seg" role="group" aria-label="Loại logo">
+          <button type="button" id="modeText" aria-pressed="true">Logo chữ</button>
+          <button type="button" id="modeImage" aria-pressed="false">Logo hình (PNG)</button>
+        </div>
+        <div id="textLogoBox" class="step" style="border:0;padding:0">
+          <label for="logoLine1">Dòng 1
+            <input type="text" id="logoLine1" value="Siêu thị nón bảo hiểm Bích Lâm"></label>
+          <label for="logoLine2">Dòng 2 <small>(tuỳ chọn: hotline, tên shop trên sàn)</small>
+            <input type="text" id="logoLine2" value="" placeholder="VD: Hotline 09xx xxx xxx"></label>
+          <label for="logoStyle">Kiểu
+            <select id="logoStyle">
+              <option value="dark">Nền xanh đậm, chữ trắng</option>
+              <option value="light">Nền trắng, chữ xanh</option>
+              <option value="yellow">Nền vàng, chữ đen</option>
+              <option value="plain">Chỉ chữ trắng có bóng</option>
+            </select></label>
+        </div>
+        <div id="imageLogoBox" hidden>
+          <button type="button" id="pickLogo">Chọn file logo…</button>
+          <input type="file" id="logoInput" accept="image/png,image/webp,image/jpeg,image/svg+xml" hidden>
+          <p class="status">Nên dùng PNG nền trong suốt.</p>
+        </div>
+        <div class="logo-preview"><canvas id="logoThumb" width="140" height="60" aria-label="Logo đang dùng"></canvas><span class="status" id="logoInfo"></span></div>
+      </section>
+
+      <section class="step">
+        <h2><b>Bước 3</b> Vị trí &amp; độ đậm</h2>
+        <div class="row">
+          <div>
+            <div style="font-size:.86rem;font-weight:600;margin-bottom:4px">Vị trí</div>
+            <div class="grid9" id="posGrid" role="group" aria-label="Vị trí logo"></div>
+          </div>
+          <div class="step" style="border:0;padding:0;gap:8px">
+            <label for="size">Cỡ logo <span class="rangeval" id="sizeVal"></span>
+              <input type="range" id="size" min="8" max="70" value="40"></label>
+            <label for="opacity">Độ đậm <span class="rangeval" id="opacityVal"></span>
+              <input type="range" id="opacity" min="10" max="100" value="85"></label>
+            <label for="margin">Cách mép <span class="rangeval" id="marginVal"></span>
+              <input type="range" id="margin" min="0" max="10" value="3"></label>
+          </div>
+        </div>
+        <label class="check" for="tile"><input type="checkbox" id="tile"> <span>Thêm logo mờ lặp chéo khắp ảnh <small>(chống người khác lấy ảnh đăng lại)</small></span></label>
+      </section>
+
+      <section class="step">
+        <h2><b>Bước 4</b> Thông tin bản quyền</h2>
+        <label for="author">Tác giả
+          <input type="text" id="author" value="Siêu thị nón bảo hiểm Bích Lâm"></label>
+        <label for="copyright">Bản quyền
+          <input type="text" id="copyright" value=""></label>
+        <label for="title">Tiêu đề ảnh <small>(để trống thì lấy tên file)</small>
+          <input type="text" id="title" value="" placeholder="VD: Nón bảo hiểm trẻ em 3/4"></label>
+        <label for="desc">Mô tả / ghi chú
+          <textarea id="desc" placeholder="VD: Ảnh chụp thật tại shop"></textarea></label>
+        <label for="keywords">Từ khoá <small>(cách nhau bằng dấu ;)</small>
+          <input type="text" id="keywords" value="nón bảo hiểm; Bích Lâm"></label>
+        <label class="check" for="isAI"><input type="checkbox" id="isAI"> <span>Ảnh này do AI tạo <small>(ghi thêm "Ảnh minh hoạ do AI tạo" vào mô tả cho minh bạch)</small></span></label>
+      </section>
+
+      <section class="step">
+        <h2><b>Bước 5</b> Xuất ảnh</h2>
+        <div class="row">
+          <label for="maxSide">Kích thước
+            <select id="maxSide">
+              <option value="0">Giữ nguyên</option>
+              <option value="2048">Cạnh dài 2048px</option>
+              <option value="1600" selected>Cạnh dài 1600px</option>
+              <option value="1080">Cạnh dài 1080px</option>
+            </select></label>
+          <label for="quality">Chất lượng JPG
+            <select id="quality">
+              <option value="0.95">Cao (95%)</option>
+              <option value="0.9" selected>Vừa (90%)</option>
+              <option value="0.82">Nhẹ (82%)</option>
+            </select></label>
+        </div>
+        <label for="prefix">Tiền tố tên file
+          <input type="text" id="prefix" value="BichLam_"></label>
+        <div class="actions">
+          <button type="button" id="saveSettings">Lưu thiết lập</button>
+          <button type="button" id="resetSettings">Về mặc định</button>
+        </div>
+        <p class="status" id="settingsStatus"></p>
+      </section>
+    </form>
+
+    <section class="stage" aria-label="Xem trước">
+      <div class="stage-top">
+        <span class="name" id="curName">Ảnh mẫu</span>
+        <div class="actions">
+          <button type="button" id="dlOne">Tải ảnh này</button>
+          <button type="button" class="primary big" id="dlAll">Gắn &amp; tải cả lô (.zip)</button>
+        </div>
+      </div>
+      <div class="canvas-box"><canvas id="preview" width="800" height="800"></canvas></div>
+      <div class="strip" id="strip"></div>
+      <p class="status" id="status"></p>
+      <div>
+        <div style="font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700;margin-bottom:6px">Thông tin sẽ ghi vào ảnh</div>
+        <ul class="meta-list" id="metaList"></ul>
+      </div>
+      <p class="note">Kiểm tra trên Windows: chuột phải vào ảnh đã tải → <b>Properties</b> → tab <b>Details</b> sẽ thấy Tác giả, Bản quyền, Tiêu đề. Lưu ý: Facebook, Zalo, Shopee thường tự xoá thông tin này khi đăng, nên logo đóng trên ảnh mới là phần giữ bản quyền chắc nhất.</p>
+    </section>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const STORE_KEY = "bichlam-watermark-v1";
+  const year = new Date().getFullYear();
+  const DEFAULTS = {
+    mode: "text", logoLine1: "Siêu thị nón bảo hiểm Bích Lâm", logoLine2: "", logoStyle: "dark",
+    pos: 8, size: 40, opacity: 85, margin: 3, tile: false,
+    author: "Siêu thị nón bảo hiểm Bích Lâm", copyright: "© " + year + " Siêu thị nón bảo hiểm Bích Lâm",
+    title: "", desc: "", keywords: "nón bảo hiểm; Bích Lâm", isAI: false,
+    maxSide: "1600", quality: "0.9", prefix: "BichLam_", logoData: ""
+  };
+  const FIELDS = ["logoLine1","logoLine2","logoStyle","size","opacity","margin","author","copyright","title","desc","keywords","maxSide","quality","prefix"];
+  const CHECKS = ["tile","isAI"];
+  const POS_LABELS = ["↖","↑","↗","←","•","→","↙","↓","↘"];
+
+  let state = { ...DEFAULTS };
+  let images = [];      // {name, img, url, sample}
+  let current = 0;
+  let logoCanvas = null; // canvas or image used as logo
+  let uploadedLogo = null;
+
+  // ---------- settings ----------
+  function readForm() {
+    FIELDS.forEach(f => {
+      const v = $(f).value;
+      state[f] = ["size","opacity","margin"].includes(f) ? Number(v) : v;
+    });
+    CHECKS.forEach(f => state[f] = $(f).checked);
+  }
+  function writeForm() {
+    FIELDS.forEach(f => $(f).value = state[f]);
+    CHECKS.forEach(f => $(f).checked = !!state[f]);
+    setMode(state.mode, true);
+    renderPosGrid();
+    updateRangeLabels();
+  }
+  function loadSaved() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (raw) state = { ...DEFAULTS, ...JSON.parse(raw) };
+    } catch (e) {}
+  }
+  function saveSettings() {
+    readForm();
+    let ok = false;
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); ok = true; }
+    catch (e) {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify({ ...state, logoData: "" })); ok = true; } catch (e2) {}
+    }
+    setStatus($("settingsStatus"), ok ? "Đã lưu. Lần sau mở lại là có sẵn." : "Trình duyệt này không cho lưu, anh/chị chỉnh lại mỗi lần mở nha.", ok);
+  }
+  function setStatus(el, text, ok) { el.textContent = text; el.classList.toggle("ok", !!ok); }
+
+  // ---------- logo ----------
+  function setMode(mode, silent) {
+    state.mode = mode;
+    $("modeText").setAttribute("aria-pressed", mode === "text");
+    $("modeImage").setAttribute("aria-pressed", mode === "image");
+    $("textLogoBox").hidden = mode !== "text";
+    $("imageLogoBox").hidden = mode !== "image";
+    if (!silent) rebuildLogo();
+  }
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+  function buildTextLogo() {
+    const l1 = state.logoLine1.trim() || "Bích Lâm";
+    const l2 = state.logoLine2.trim();
+    const S = 96; // base font px
+    const c = document.createElement("canvas");
+    const ctx = c.getContext("2d");
+    const f1 = `800 ${S}px "Be Vietnam Pro", "Segoe UI", Arial, sans-serif`;
+    const f2 = `600 ${Math.round(S * 0.62)}px "Be Vietnam Pro", "Segoe UI", Arial, sans-serif`;
+    ctx.font = f1; const w1 = ctx.measureText(l1).width;
+    ctx.font = f2; const w2 = l2 ? ctx.measureText(l2).width : 0;
+    const padX = S * 0.55, padY = S * 0.38, gap = S * 0.18;
+    const h1 = S * 1.15, h2 = l2 ? S * 0.62 * 1.15 : 0;
+    const W = Math.ceil(Math.max(w1, w2) + padX * 2 + S * 0.35);
+    const H = Math.ceil(padY * 2 + h1 + (l2 ? gap + h2 : 0));
+    c.width = W; c.height = H;
+    const styles = {
+      dark:  { bg: "#0f4c9c", fg: "#ffffff", fg2: "#ffd84d", bar: "#f5b700" },
+      light: { bg: "#ffffff", fg: "#0f4c9c", fg2: "#334155", bar: "#f5b700" },
+      yellow:{ bg: "#f5b700", fg: "#111111", fg2: "#111111", bar: "#0f4c9c" },
+      plain: { bg: null,      fg: "#ffffff", fg2: "#ffffff", bar: null }
+    };
+    const st = styles[state.logoStyle] || styles.dark;
+    if (st.bg) {
+      ctx.fillStyle = st.bg; roundRect(ctx, 0, 0, W, H, S * 0.28); ctx.fill();
+      ctx.fillStyle = st.bar; roundRect(ctx, S * 0.18, padY, S * 0.14, H - padY * 2, S * 0.07); ctx.fill();
+    } else {
+      ctx.shadowColor = "rgba(0,0,0,.75)"; ctx.shadowBlur = S * 0.18; ctx.shadowOffsetY = S * 0.04;
+    }
+    const x = padX + (st.bg ? S * 0.2 : 0);
+    ctx.textBaseline = "top";
+    ctx.font = f1; ctx.fillStyle = st.fg; ctx.fillText(l1, x, padY + S * 0.05);
+    if (l2) { ctx.font = f2; ctx.fillStyle = st.fg2; ctx.fillText(l2, x, padY + h1 + gap); }
+    return c;
+  }
+  async function rebuildLogo() {
+    readForm();
+    if (state.mode === "image" && uploadedLogo) {
+      logoCanvas = uploadedLogo;
+      $("logoInfo").textContent = "Logo hình " + uploadedLogo.width + "×" + uploadedLogo.height;
+    } else {
+      try { await document.fonts.load('800 96px "Be Vietnam Pro"'); await document.fonts.load('600 60px "Be Vietnam Pro"'); } catch (e) {}
+      logoCanvas = buildTextLogo();
+      $("logoInfo").textContent = state.mode === "image" ? "Chưa chọn file logo, đang dùng logo chữ." : "Logo chữ";
+    }
+    const t = $("logoThumb"), tc = t.getContext("2d");
+    tc.clearRect(0, 0, t.width, t.height);
+    const r = Math.min(t.width / logoCanvas.width, t.height / logoCanvas.height);
+    const w = logoCanvas.width * r, h = logoCanvas.height * r;
+    tc.drawImage(logoCanvas, (t.width - w) / 2, (t.height - h) / 2, w, h);
+    renderPreview();
+  }
+  function loadImage(src) {
+    return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+  }
+  async function setUploadedLogoFromData(dataUrl) {
+    try { uploadedLogo = await loadImage(dataUrl); } catch (e) { uploadedLogo = null; }
+  }
+
+  // ---------- drawing ----------
+  function drawWatermark(ctx, W, H) {
+    if (!logoCanvas) return;
+    const short = Math.min(W, H);
+    const lw = short * state.size / 100;
+    const lh = lw * logoCanvas.height / logoCanvas.width;
+    const m = short * state.margin / 100;
+    if (state.tile) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(0.16, state.opacity / 100 * 0.2);
+      ctx.translate(W / 2, H / 2); ctx.rotate(-Math.PI / 7);
+      const tw = short * 0.32, th = tw * logoCanvas.height / logoCanvas.width;
+      const stepX = tw * 1.5, stepY = th * 3.2, R = Math.hypot(W, H);
+      for (let y = -R; y < R; y += stepY) {
+        const off = (Math.round(y / stepY) % 2) * stepX / 2;
+        for (let x = -R; x < R; x += stepX) ctx.drawImage(logoCanvas, x + off, y, tw, th);
+      }
+      ctx.restore();
+    }
+    const col = state.pos % 3, row = Math.floor(state.pos / 3);
+    const x = col === 0 ? m : col === 1 ? (W - lw) / 2 : W - lw - m;
+    const y = row === 0 ? m : row === 1 ? (H - lh) / 2 : H - lh - m;
+    ctx.save(); ctx.globalAlpha = state.opacity / 100;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(logoCanvas, x, y, lw, lh);
+    ctx.restore();
+  }
+  function outputSize(img) {
+    const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+    const max = Number(state.maxSide);
+    if (!max || Math.max(w, h) <= max) return [w, h];
+    const r = max / Math.max(w, h);
+    return [Math.round(w * r), Math.round(h * r)];
+  }
+  function renderTo(canvas, img, W, H) {
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H); // nền trắng cho ảnh PNG trong suốt
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(img, 0, 0, W, H);
+    drawWatermark(ctx, W, H);
+  }
+  function renderPreview() {
+    const item = images[current];
+    if (!item) return;
+    const [ow, oh] = outputSize(item.img);
+    const r = Math.min(1, 1000 / Math.max(ow, oh));
+    // vẽ theo tỉ lệ thu nhỏ nhưng giữ đúng tương quan logo/ảnh
+    renderTo($("preview"), item.img, Math.round(ow * r), Math.round(oh * r));
+    $("curName").textContent = item.sample ? "Ảnh mẫu (thả ảnh thật của shop vào để thay)" : item.name + " · " + ow + "×" + oh + "px";
+    renderMeta();
+  }
+
+  // ---------- strip ----------
+  function renderStrip() {
+    const s = $("strip"); s.textContent = "";
+    images.forEach((it, i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "thumb"; b.setAttribute("aria-current", i === current);
+      b.setAttribute("aria-label", "Xem " + it.name);
+      const im = document.createElement("img"); im.src = it.url; im.alt = "";
+      b.appendChild(im);
+      b.addEventListener("click", () => { current = i; renderStrip(); renderPreview(); });
+      if (!it.sample) {
+        const x = document.createElement("span"); x.className = "x"; x.textContent = "×"; x.setAttribute("role", "button"); x.setAttribute("aria-label", "Bỏ ảnh này");
+        x.addEventListener("click", (e) => { e.stopPropagation(); removeImage(i); });
+        b.appendChild(x);
+      }
+      s.appendChild(b);
+    });
+    const real = images.filter(i => !i.sample).length;
+    $("countTag").textContent = real + " ảnh";
+    $("dlAll").disabled = real === 0; $("dlOne").disabled = !images[current] || images[current].sample;
+  }
+  function removeImage(i) {
+    try { URL.revokeObjectURL(images[i].url); } catch (e) {}
+    images.splice(i, 1);
+    if (!images.length) { addSample(); return; }
+    current = Math.min(current, images.length - 1);
+    renderStrip(); renderPreview();
+  }
+  async function addFiles(fileList) {
+    const files = [...fileList].filter(f => f.type.startsWith("image/"));
+    if (!files.length) return;
+    images = images.filter(i => !i.sample);
+    const startLen = images.length;
+    setStatus($("status"), "Đang đọc " + files.length + " ảnh…");
+    for (const f of files) {
+      const url = URL.createObjectURL(f);
+      try { const img = await loadImage(url); images.push({ name: f.name, img, url }); }
+      catch (e) { URL.revokeObjectURL(url); }
+    }
+    current = Math.min(startLen, images.length - 1);
+    if (!images.length) { addSample(); setStatus($("status"), "Không đọc được ảnh nào. Thử lại với file JPG hoặc PNG nha."); return; }
+    setStatus($("status"), "Đã thêm " + (images.length - startLen) + " ảnh. Chỉnh logo xong bấm \"Gắn & tải cả lô\".");
+    renderStrip(); renderPreview();
+  }
+  function addSample() {
+    // ảnh mẫu vẽ tay: nón bảo hiểm trên kệ, chỉ để xem trước cách đóng logo
+    const c = document.createElement("canvas"); c.width = 1200; c.height = 1200;
+    const x = c.getContext("2d");
+    const g = x.createLinearGradient(0, 0, 0, 1200); g.addColorStop(0, "#dfe7f1"); g.addColorStop(1, "#b9c7d8");
+    x.fillStyle = g; x.fillRect(0, 0, 1200, 1200);
+    x.fillStyle = "#8a6d4b"; x.fillRect(0, 860, 1200, 60); x.fillStyle = "#6f5539"; x.fillRect(0, 920, 1200, 280);
+    // vỏ nón
+    x.fillStyle = "#e23b3b"; x.beginPath(); x.ellipse(600, 640, 330, 300, 0, Math.PI, 0); x.lineTo(930, 760); x.quadraticCurveTo(600, 820, 270, 760); x.closePath(); x.fill();
+    x.fillStyle = "rgba(255,255,255,.28)"; x.beginPath(); x.ellipse(500, 470, 120, 60, -0.5, 0, Math.PI * 2); x.fill();
+    // kính
+    x.fillStyle = "#2b3644"; x.beginPath(); x.moveTo(330, 660); x.quadraticCurveTo(600, 600, 870, 660); x.lineTo(860, 760); x.quadraticCurveTo(600, 720, 340, 760); x.closePath(); x.fill();
+    x.fillStyle = "rgba(255,255,255,.18)"; x.fillRect(380, 672, 160, 14);
+    // dây quai
+    x.strokeStyle = "#1d2530"; x.lineWidth = 16; x.beginPath(); x.moveTo(360, 790); x.quadraticCurveTo(420, 880, 520, 860); x.stroke();
+    x.fillStyle = "#3a4656"; x.font = '600 44px "Be Vietnam Pro", Arial, sans-serif'; x.textAlign = "center"; x.fillText("ẢNH MẪU", 600, 140);
+    images = [{ name: "anh-mau.jpg", img: c, url: c.toDataURL("image/jpeg", 0.7), sample: true }];
+    current = 0; renderStrip(); renderPreview();
+  }
+
+  // ---------- EXIF ----------
+  const enc = new TextEncoder();
+  function asciiBytes(s) { const b = enc.encode(s); const out = new Uint8Array(b.length + 1); out.set(b); return out; } // UTF-8 + NUL
+  function ucs2Bytes(s) { const out = new Uint8Array(s.length * 2 + 2); for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); out[i*2] = c & 255; out[i*2+1] = c >> 8; } return out; }
+  function exifDate(d) { const p = (n) => String(n).padStart(2, "0"); return `${d.getFullYear()}:${p(d.getMonth()+1)}:${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`; }
+  function metaFor(item) {
+    const baseName = item.name.replace(/\.[^.]+$/, "");
+    const title = state.title.trim() || baseName;
+    let desc = state.desc.trim();
+    if (state.isAI) desc = (desc ? desc + " · " : "") + "Ảnh minh hoạ do AI tạo";
+    return {
+      title, desc: desc || title, author: state.author.trim(), copyright: state.copyright.trim(),
+      keywords: state.keywords.trim(), software: "Bích Lâm - Gắn logo & bản quyền", date: exifDate(new Date())
+    };
+  }
+  function buildExif(meta) {
+    // tag, type(2=ASCII,1=BYTE), bytes  — phải xếp tăng dần theo số tag
+    const entries = [];
+    const add = (tag, type, bytes) => { if (bytes && bytes.length > 1) entries.push({ tag, type, bytes }); };
+    add(0x010E, 2, asciiBytes(meta.desc));
+    add(0x0131, 2, asciiBytes(meta.software));
+    add(0x0132, 2, asciiBytes(meta.date));
+    if (meta.author) add(0x013B, 2, asciiBytes(meta.author));
+    if (meta.copyright) add(0x8298, 2, asciiBytes(meta.copyright));
+    add(0x9C9B, 1, ucs2Bytes(meta.title));
+    if (meta.desc) add(0x9C9C, 1, ucs2Bytes(meta.desc));
+    if (meta.author) add(0x9C9D, 1, ucs2Bytes(meta.author));
+    if (meta.keywords) add(0x9C9E, 1, ucs2Bytes(meta.keywords));
+    add(0x9C9F, 1, ucs2Bytes(meta.title));
+    entries.sort((a, b) => a.tag - b.tag);
+    const ifdSize = 2 + entries.length * 12 + 4;
+    let dataLen = 0; entries.forEach(e => { if (e.bytes.length > 4) dataLen += e.bytes.length + (e.bytes.length & 1); });
+    const tiff = new Uint8Array(8 + ifdSize + dataLen);
+    const dv = new DataView(tiff.buffer);
+    tiff[0] = 0x49; tiff[1] = 0x49; dv.setUint16(2, 42, true); dv.setUint32(4, 8, true);
+    dv.setUint16(8, entries.length, true);
+    let p = 10, dataOff = 8 + ifdSize;
+    for (const e of entries) {
+      dv.setUint16(p, e.tag, true); dv.setUint16(p + 2, e.type, true); dv.setUint32(p + 4, e.bytes.length, true);
+      if (e.bytes.length <= 4) { tiff.set(e.bytes, p + 8); }
+      else { dv.setUint32(p + 8, dataOff, true); tiff.set(e.bytes, dataOff); dataOff += e.bytes.length + (e.bytes.length & 1); }
+      p += 12;
+    }
+    dv.setUint32(p, 0, true);
+    const header = enc.encode("Exif\0\0");
+    const segLen = 2 + header.length + tiff.length;
+    if (segLen > 65535) throw new Error("Thông tin bản quyền quá dài");
+    const seg = new Uint8Array(2 + segLen);
+    seg[0] = 0xFF; seg[1] = 0xE1; seg[2] = segLen >> 8; seg[3] = segLen & 255;
+    seg.set(header, 4); seg.set(tiff, 4 + header.length);
+    return seg;
+  }
+  function insertExif(jpeg, seg) {
+    // chèn APP1 sau SOI (và sau APP0/JFIF nếu có)
+    let at = 2;
+    if (jpeg[2] === 0xFF && jpeg[3] === 0xE0) at = 4 + ((jpeg[4] << 8) | jpeg[5]);
+    const out = new Uint8Array(jpeg.length + seg.length);
+    out.set(jpeg.subarray(0, at)); out.set(seg, at); out.set(jpeg.subarray(at), at + seg.length);
+    return out;
+  }
+  function renderMeta() {
+    readForm();
+    const item = images[current]; if (!item) return;
+    const m = metaFor(item);
+    const rows = [["Tiêu đề", m.title], ["Tác giả", m.author || "—"], ["Bản quyền", m.copyright || "—"], ["Mô tả", m.desc || "—"], ["Từ khoá", m.keywords || "—"], ["Chương trình", m.software]];
+    const ul = $("metaList"); ul.textContent = "";
+    rows.forEach(([k, v]) => { const li = document.createElement("li"); const a = document.createElement("span"); a.textContent = k; const b = document.createElement("span"); b.textContent = v; li.append(a, b); ul.appendChild(li); });
+  }
+
+  // ---------- export ----------
+  async function processItem(item) {
+    const [W, H] = outputSize(item.img);
+    const c = document.createElement("canvas");
+    renderTo(c, item.img, W, H);
+    const blob = await new Promise(r => c.toBlob(r, "image/jpeg", Number(state.quality)));
+    const jpeg = new Uint8Array(await blob.arrayBuffer());
+    const out = insertExif(jpeg, buildExif(metaFor(item)));
+    c.width = c.height = 1;
+    return out;
+  }
+  function outName(item, used) {
+    const base = (state.prefix || "") + item.name.replace(/\.[^.]+$/, "").replace(/[\\/:*?"<>|]+/g, "_");
+    let n = base + ".jpg", k = 2;
+    while (used && used.has(n)) n = base + "_" + (k++) + ".jpg";
+    used && used.add(n);
+    return n;
+  }
+  let dlPromise = null;
+  function getDownloads() {
+    if (!dlPromise) dlPromise = (window.claude && typeof window.claude.use === "function")
+      ? window.claude.use("downloads").catch(() => null) : Promise.resolve(null);
+    return dlPromise;
+  }
+  async function saveFile(filename, blob) {
+    const dl = await getDownloads();
+    if (dl) { await dl.save({ filename, data: blob }); return; }
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+  function explain(err) {
+    const code = err && err.code;
+    if (code === "declined") return "Anh/chị đã bấm không lưu file.";
+    if (code === "host_unavailable") return "App này không lưu file được, mở trang bằng trình duyệt hoặc máy tính nha.";
+    if (code === "rate_limited") return "Đang có hộp lưu file mở, đợi chút rồi bấm lại.";
+    return "Không tải được: " + ((err && err.message) || "lỗi không rõ") + ".";
+  }
+  async function downloadOne() {
+    const item = images[current]; if (!item || item.sample) return;
+    readForm(); $("dlOne").disabled = true;
+    try {
+      const bytes = await processItem(item);
+      await saveFile(outName(item), new Blob([bytes], { type: "image/jpeg" }));
+      setStatus($("status"), "Đã gắn logo và bản quyền cho " + item.name + ".", true);
+    } catch (e) { setStatus($("status"), explain(e)); }
+    $("dlOne").disabled = false;
+  }
+  async function downloadAll() {
+    const list = images.filter(i => !i.sample); if (!list.length) return;
+    if (typeof JSZip === "undefined") { setStatus($("status"), "Chưa tải được thư viện nén zip (cần mạng). Dùng nút \"Tải ảnh này\" từng ảnh nha."); return; }
+    readForm(); $("dlAll").disabled = true;
+    try {
+      const zip = new JSZip(), used = new Set();
+      for (let i = 0; i < list.length; i++) {
+        setStatus($("status"), "Đang xử lý " + (i + 1) + "/" + list.length + "…");
+        zip.file(outName(list[i], used), await processItem(list[i]));
+        await new Promise(r => setTimeout(r, 0));
+      }
+      setStatus($("status"), "Đang nén file zip…");
+      const blob = await zip.generateAsync({ type: "blob", compression: "STORE" });
+      const d = new Date(), p = (n) => String(n).padStart(2, "0");
+      await saveFile("BichLam_anh_" + d.getFullYear() + p(d.getMonth()+1) + p(d.getDate()) + "_" + p(d.getHours()) + p(d.getMinutes()) + ".zip", blob);
+      setStatus($("status"), "Xong " + list.length + " ảnh. Giải nén file zip là có ảnh đã gắn logo.", true);
+    } catch (e) { setStatus($("status"), explain(e)); }
+    $("dlAll").disabled = false;
+  }
+
+  // ---------- UI wiring ----------
+  function renderPosGrid() {
+    const g = $("posGrid"); g.textContent = "";
+    POS_LABELS.forEach((t, i) => {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = t;
+      b.setAttribute("aria-pressed", i === state.pos); b.setAttribute("aria-label", "Vị trí " + (i + 1));
+      b.addEventListener("click", () => { state.pos = i; renderPosGrid(); renderPreview(); });
+      g.appendChild(b);
+    });
+  }
+  function updateRangeLabels() {
+    $("sizeVal").textContent = $("size").value + "%";
+    $("opacityVal").textContent = $("opacity").value + "%";
+    $("marginVal").textContent = $("margin").value + "%";
+  }
+  const drop = $("drop");
+  drop.addEventListener("click", () => $("fileInput").click());
+  drop.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("fileInput").click(); } });
+  $("fileInput").addEventListener("change", (e) => { addFiles(e.target.files); e.target.value = ""; });
+  ["dragenter","dragover"].forEach(ev => document.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+  ["dragleave","drop"].forEach(ev => document.addEventListener(ev, (e) => { e.preventDefault(); if (ev === "drop" || e.target === drop) drop.classList.remove("over"); }));
+  document.addEventListener("drop", (e) => { if (e.dataTransfer && e.dataTransfer.files.length) addFiles(e.dataTransfer.files); });
+  document.addEventListener("paste", (e) => { const fs = e.clipboardData && e.clipboardData.files; if (fs && fs.length) addFiles(fs); });
+
+  $("modeText").addEventListener("click", () => setMode("text"));
+  $("modeImage").addEventListener("click", () => setMode("image"));
+  $("pickLogo").addEventListener("click", () => $("logoInput").click());
+  $("logoInput").addEventListener("change", (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = async () => { state.logoData = r.result; await setUploadedLogoFromData(r.result); rebuildLogo(); };
+    r.readAsDataURL(f); e.target.value = "";
+  });
+  ["logoLine1","logoLine2","logoStyle"].forEach(id => $(id).addEventListener("input", rebuildLogo));
+  ["size","opacity","margin","tile","maxSide"].forEach(id => $(id).addEventListener("input", () => { readForm(); updateRangeLabels(); renderPreview(); }));
+  ["author","copyright","title","desc","keywords","isAI","prefix","quality"].forEach(id => $(id).addEventListener("input", renderMeta));
+  $("saveSettings").addEventListener("click", saveSettings);
+  $("resetSettings").addEventListener("click", () => { state = { ...DEFAULTS }; uploadedLogo = null; writeForm(); rebuildLogo(); setStatus($("settingsStatus"), "Đã về mặc định (bấm Lưu thiết lập nếu muốn giữ)."); });
+  $("dlOne").addEventListener("click", downloadOne);
+  $("dlAll").addEventListener("click", downloadAll);
+
+  // ---------- start ----------
+  (async () => {
+    loadSaved();
+    if (state.logoData) await setUploadedLogoFromData(state.logoData);
+    writeForm();
+    addSample();
+    await rebuildLogo();
+    getDownloads();
+  })();
+})();
+</script>
