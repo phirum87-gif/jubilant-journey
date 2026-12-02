@@ -10,7 +10,7 @@ Kho tài liệu chung của shop: trang web giới thiệu, kịch bản video, 
 | Thư mục | Dùng để làm gì |
 |---|---|
 | `website/` | Trang web giới thiệu shop (mở `website/index.html` bằng trình duyệt là xem được) |
-| `noi-dung/kich-ban-video/` | Mẫu kịch bản video TikTok, Reels, YouTube Shorts |
+| `noi-dung/kich-ban-video/` | Mẫu kịch bản video TikTok, Reels, YouTube Shorts, kịch bản TikTok Live |
 | `noi-dung/bai-dang/` | Mẫu bài đăng Facebook, Zalo, mô tả sản phẩm Shopee/TikTok Shop |
 | `noi-dung/lich-dang-bai.md` | Lịch đăng bài mẫu 2 tuần |
 | `van-hanh/` | Checklist hằng ngày/tuần cho Shopee, TikTok Shop, Facebook + cách tính lãi |
